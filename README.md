@@ -18,7 +18,29 @@ O projeto adota o [Ledger Flow](https://github.com/vinic-asouza/ledger-flow) **2
 
 Next.js, React, TypeScript e Tailwind no Firebase App Hosting. Identidade no Firebase Authentication, dados no Cloud SQL PostgreSQL via Firebase SQL Connect. Workers em Cloud Run, fila no Cloud Tasks, arquivos no Cloud Storage. Firestore não é o banco principal.
 
-O código da aplicação ainda não está neste repositório. A visão, as regras, a arquitetura e as decisões estão em `knowledge/`.
+A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` só confirma que a base local sobe.
+
+## Desenvolvimento local
+
+Requer Node.js 24. O gerenciador é o npm.
+
+```bash
+npm install
+npm run dev
+```
+
+| Script | O que faz |
+| --- | --- |
+| `npm run dev` | Sobe o Next.js |
+| `npm run lint` | Lint da web e checagem de sintaxe do worker |
+| `npm test` | Testes locais, sem emulador e sem browser |
+| `npm run build` | Compila a aplicação |
+| `npm run emulators` | Auth e SQL Connect, com PGlite, no projeto `demo-comprice` |
+| `npm run sdk` | Gera o SDK do SQL Connect a partir do schema local |
+| `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
+| `npm run test:e2e` | Playwright, depois de `npx playwright install` |
+
+O PostgreSQL do emulador escuta na porta 9939, não na 5432. Dados locais ficam em `.dataconnect/`, fora do Git. Não há projeto Firebase nem Cloud SQL na nuvem. Deploy não faz parte desta base.
 
 `LICENSE` e `NOTICE` acompanham o material do Ledger Flow adotado aqui.
 

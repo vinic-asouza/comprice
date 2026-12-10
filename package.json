@@ -1,0 +1,26 @@
+{
+  "name": "comprice",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @comprice/web",
+    "build": "npm run build -w @comprice/web",
+    "lint": "npm run lint -w @comprice/web && npm run lint -w @comprice/collectors",
+    "test": "node --test",
+    "emulators": "firebase emulators:start --only auth,dataconnect --project demo-comprice",
+    "emulators:exec": "firebase emulators:exec --only auth,dataconnect --project demo-comprice \"node -e \\\"console.log('emulators-ok')\\\"\"",
+    "sdk": "firebase dataconnect:sdk:generate --project demo-comprice",
+    "worker": "npm run start -w @comprice/collectors",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "firebase-tools": "^14.26.0"
+  }
+}

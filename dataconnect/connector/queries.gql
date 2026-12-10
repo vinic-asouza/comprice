@@ -1,0 +1,10 @@
+query FoundationPing
+  @auth(
+    level: PUBLIC
+    insecureReason: "Marcador local da fundação, sem dado de produto."
+  ) {
+  foundationMarkers {
+    id
+    note
+  }
+}
