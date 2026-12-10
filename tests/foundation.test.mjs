@@ -29,6 +29,12 @@ test("o schema inicial é de usuários e famílias", () => {
   assert.equal(schema.includes("FoundationMarker"), false);
 });
 
+test("a listagem de usuários não é pública", () => {
+  const queries = readFileSync("dataconnect/connector/queries.gql", "utf8");
+  assert.equal(queries.includes("PUBLIC"), false);
+  assert.match(queries, /query MyFamilies/);
+});
+
 test("a conta local grava o uid da sessão", () => {
   const mutation = readFileSync("dataconnect/connector/mutations.gql", "utf8");
   assert.match(mutation, /@auth\(level: USER\)/);
