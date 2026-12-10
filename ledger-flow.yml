@@ -1,0 +1,51 @@
+# ledger-flow.yml — manifesto do Ledger Flow no repositório do projeto.
+# Copie este arquivo para a raiz do projeto como `ledger-flow.yml` e ajuste.
+# Os agentes leem este arquivo antes de atuar (regra sempre ativa).
+# Chave ausente = valor padrão mostrado aqui.
+
+ledger_flow_version: "2.0.0"      # versão do método aplicada (pin)
+
+# Base de conhecimento
+kb_path: knowledge                # pasta da KB no projeto (ex.: docs)
+index_name: README.md             # índice de cada pasta da KB (ex.: index.md)
+
+# Linear (pré-requisito: estes status existem no time)
+linear:
+  team: DEV                       # time do workspace usado pelo fluxo
+  project: "Comprice"             # nome do projeto no Linear (obrigatório preencher)
+  statuses: [Backlog, Todo, In Progress, Review, Document, Done]
+
+# Papéis opcionais (módulos)
+roles:
+  ux_ui: false                    # Gate de UX/UI §8.3 + rules/optional/ux-ui-designer.mdc
+  user_docs: false                # §13 + rules/optional/user-docs-writer.mdc
+
+user_docs:
+  provider: folder                # folder | mintlify
+  path: knowledge/08_usabilidade  # usado quando provider = folder
+  repo: ""                        # usado quando provider = mintlify (ex.: owner/repo-docs)
+
+# Pipeline
+pipeline_mode: continuous         # único modo da v2.0.0 (modo pontual é exceção pedida no chat)
+decision_policy: assumed          # assumed | gate  (§15.1)
+review_loop_max: 2                # voltas Review → In Progress somadas (Tech Lead + QA)
+
+# Git / PR
+commit_per_step: true             # §15.4
+git_policy_file: knowledge/05_padroes/padroes-de-git.md
+pr:
+  open_at: In Progress            # §15.6 — primeiro PR da Issue
+  base_policy: file               # §15.7 — base do PR vem de git_policy_file
+merge_requires_confirmation: true # §15.3 — merge só com "sim" inequívoco
+
+# Release notes (§11.4)
+releases:
+  enabled: true
+  per: pr                         # uma nota por PR para a branch de produção
+  path: knowledge/releases
+  versioning: semver
+
+# Deploy (§14)
+deploy:
+  automatic: false                # nunca automático; só com pedido explícito
+  provider: ""                    # dado do projeto (informativo)
