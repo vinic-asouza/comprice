@@ -1,0 +1,9 @@
+mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
+  user_insert(
+    data: {
+      firebaseUid_expr: "auth.uid"
+      email_expr: "auth.token.email"
+      displayName: $displayName
+    }
+  )
+}

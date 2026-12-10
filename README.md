@@ -36,6 +36,7 @@ npm run dev
 | `npm test` | Testes locais, sem emulador e sem browser |
 | `npm run build` | Compila a aplicação |
 | `npm run emulators` | Auth e SQL Connect, com PGlite, no projeto `demo-comprice` |
+| `node scripts/auth-session.mjs` | Com os emuladores no ar, prova cadastro, login e o vínculo do UID |
 | `npm run sdk` | Gera o SDK do SQL Connect a partir do schema local |
 | `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
 | `npm run test:e2e` | Playwright, depois de `npx playwright install` |

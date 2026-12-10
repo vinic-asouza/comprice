@@ -29,6 +29,12 @@ test("o schema inicial é de usuários e famílias", () => {
   assert.equal(schema.includes("FoundationMarker"), false);
 });
 
+test("a conta local grava o uid da sessão", () => {
+  const mutation = readFileSync("dataconnect/connector/mutations.gql", "utf8");
+  assert.match(mutation, /@auth\(level: USER\)/);
+  assert.match(mutation, /auth\.uid/);
+});
+
 test("segredo e dados do emulador ficam fora do git", () => {
   const ignore = readFileSync(".gitignore", "utf8");
   assert.match(ignore, /^\.env$/m);
