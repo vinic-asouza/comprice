@@ -7,15 +7,12 @@ query CurrentUser @auth(level: USER) {
   }
 }
 
-query ListUsers
-  @auth(
-    level: PUBLIC
-    insecureReason: "Leitura local do schema inicial. A DEV-246 passa a exigir a família."
-  ) {
-  users {
-    id
-    firebaseUid
-    email
-    displayName
+query MyFamilies @auth(level: USER) {
+  familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
+    role
+    family {
+      id
+      name
+    }
   }
 }
