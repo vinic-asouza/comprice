@@ -1,7 +1,34 @@
-"""
-Marcador da fundação local. Não é entidade de produto.
-Sai quando o schema de usuários, famílias e supermercados existir.
-"""
-type FoundationMarker @table {
-  note: String
+enum FamilyMemberRole {
+  ADMIN
+  MEMBER
+}
+
+type User @table(name: "users", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  firebaseUid: String! @col(dataType: "varchar(128)") @unique
+  email: String @col(dataType: "varchar(320)")
+  displayName: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Family @table(name: "families", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type FamilyMember @table(name: "family_members", key: ["family", "user"]) {
+  family: Family!
+  user: User!
+  role: FamilyMemberRole!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type FamilyLocationSettings @table(name: "family_location_settings", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  family: Family! @unique
+  city: String
+  state: String @col(dataType: "varchar(2)")
+  country: String @col(dataType: "varchar(2)")
+  updatedAt: Timestamp! @default(expr: "request.time")
 }
