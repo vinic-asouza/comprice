@@ -38,7 +38,20 @@ Primeira opção a avaliar: `southamerica-east1`. Depende da disponibilidade e d
 
 Node.js, TypeScript, Next.js, Firebase CLI, Firebase Emulator Suite, emulador do SQL Connect, PGlite, Docker, Playwright, Git, GitHub e Cursor.
 
-Scripts previstos, ainda não criados: instalar dependências, subir a aplicação, subir emuladores, testar, lint, compilar SDKs, validar schemas, rodar workers e construir containers.
+Scripts na raiz, a partir da DEV-241:
+
+| Script | Uso |
+| --- | --- |
+| `npm install` | Dependências do workspace |
+| `npm run dev` | Next.js |
+| `npm run lint` | Lint da web e sintaxe do worker |
+| `npm test` | Testes locais, sem emulador |
+| `npm run build` | Compila a aplicação |
+| `npm run emulators` | Auth e SQL Connect com PGlite. Postgres do emulador na porta 9939 |
+| `npm run sdk` | Gera o SDK do conector local |
+| `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
+
+Construir a imagem do worker fica para quando o Docker estiver disponível. Não há script de deploy.
 
 Gerenciador de pacotes: npm.
 
