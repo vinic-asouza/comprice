@@ -31,7 +31,7 @@ workers/
     └── Dockerfile
 ```
 
-Essa árvore ainda não existe.
+Hoje existem `workers/collectors/src/index.js` e o Dockerfile. `core/`, `supermarkets/` e `processors/` ainda não existem.
 
 ## Dados
 

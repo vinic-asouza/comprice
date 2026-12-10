@@ -12,6 +12,6 @@ O código de aplicação ainda não existe. As convenções abaixo já valem par
 - Não contornar CAPTCHA, autenticação de supermercado ou outro controle de acesso.
 - Gerenciador de pacotes: npm.
 
-Scripts que o repositório deve passar a oferecer: instalar, subir a aplicação, subir emuladores, testar, lint, compilar SDKs, validar schemas, rodar workers e construir a imagem do worker.
+Os scripts da raiz estão em `knowledge/03_arquitetura/infraestrutura.md`. Novos comandos entram nesse mesmo `package.json`, sem um segundo gerenciador.
 
 Acessibilidade e responsividade fazem parte do trabalho de frontend quando as telas existirem. Não há guia visual além do PRD.

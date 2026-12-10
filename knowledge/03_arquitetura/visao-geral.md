@@ -23,6 +23,10 @@ Pesquisa do usuário
 
 O ciclo de Issue é o do Ledger Flow 2.0.0: Product Analyst, Software Architect, Backend Engineer, Frontend Engineer, Tech Lead, QA Analyst e Technical Writer. Schema, coletores e infraestrutura entram nesses papéis, com a base em `knowledge/`. Produção segue `knowledge/02_regras-de-negocio/politicas-e-restricoes.md`.
 
+## O que já está no repositório
+
+A base local da [DEV-241](https://linear.app/white-space-001/issue/DEV-241/configurar-a-base-local-para-iniciar-a-implementacao): `apps/web` em Next.js, `workers/collectors` com um ponto de entrada e Dockerfile, e `dataconnect/` com o marcador `FoundationMarker` só para o emulador. O projeto Firebase local é `demo-comprice`. Não há projeto na nuvem.
+
 ## O que ainda não está no repositório
 
-Não há aplicação Next.js, schema SQL Connect, worker nem projeto Firebase criados. A árvore `workers/collectors/` do PRD é o alvo, não o layout atual.
+Schema de usuários, famílias e supermercados, autenticação funcional, coletor de preço e deploy. A árvore `workers/collectors/src/core/` do PRD continua sendo o alvo.

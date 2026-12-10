@@ -1,0 +1,7 @@
+"""
+Marcador da fundação local. Não é entidade de produto.
+Sai quando o schema de usuários, famílias e supermercados existir.
+"""
+type FoundationMarker @table {
+  note: String
+}

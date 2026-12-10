@@ -6,7 +6,7 @@ Fonte: PRD v3.0, seções 2, 18 e 23. A ordem pode mudar por dependência. Estes
 
 Fundação técnica, antes dos módulos de produto:
 
-1. Repositório e estrutura de pastas. O repositório Git já existe; monorepo, Next.js e Firebase ainda não.
+1. Repositório e base local. O Git, o workspace npm, o Next.js e os emuladores locais existem desde a DEV-241. Não há projeto Firebase na nuvem.
 2. Projetos Firebase de desenvolvimento e produção.
 3. Firebase Authentication.
 4. SQL Connect e PostgreSQL.

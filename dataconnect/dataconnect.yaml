@@ -1,0 +1,13 @@
+specVersion: "v1"
+serviceId: comprice
+location: us-central1
+schema:
+  source: ./schema
+  datasource:
+    postgresql:
+      database: comprice
+      cloudSql:
+        instanceId: comprice-pg
+      schemaValidation: COMPATIBLE
+connectorDirs:
+  - ./connector
