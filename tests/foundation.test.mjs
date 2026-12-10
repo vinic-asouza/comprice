@@ -20,6 +20,15 @@ test("os emuladores locais de auth e sql connect estão configurados", () => {
   assert.equal(rc.projects.default, "demo-comprice");
 });
 
+test("o schema inicial é de usuários e famílias", () => {
+  const schema = readFileSync("dataconnect/schema/schema.gql", "utf8");
+  assert.match(schema, /name: "users"/);
+  assert.match(schema, /name: "families"/);
+  assert.match(schema, /name: "family_members"/);
+  assert.match(schema, /name: "family_location_settings"/);
+  assert.equal(schema.includes("FoundationMarker"), false);
+});
+
 test("segredo e dados do emulador ficam fora do git", () => {
   const ignore = readFileSync(".gitignore", "utf8");
   assert.match(ignore, /^\.env$/m);

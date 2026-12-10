@@ -1,10 +1,12 @@
-query FoundationPing
+query ListUsers
   @auth(
     level: PUBLIC
-    insecureReason: "Marcador local da fundação, sem dado de produto."
+    insecureReason: "Leitura local do schema inicial. A DEV-246 passa a exigir a família."
   ) {
-  foundationMarkers {
+  users {
     id
-    note
+    firebaseUid
+    email
+    displayName
   }
 }
