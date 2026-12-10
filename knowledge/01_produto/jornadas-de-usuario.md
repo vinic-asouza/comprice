@@ -5,8 +5,8 @@ As jornadas abaixo saem do PRD v3.0. Ainda não há layout de tela no repositór
 ## Entrar e organizar a família
 
 1. A pessoa cria a conta, entra com e-mail e senha ou recupera a senha.
-2. Abre o dashboard e o perfil.
-3. O administrador cria a família, convida membros e ajusta as preferências familiares.
+2. Depois de entrar, cria a família ou vê a família da qual já participa.
+3. O administrador convida pelo e-mail de uma conta existente e ajusta a cidade. O membro vê a família e não vê o convite.
 
 ## Montar a lista
 
