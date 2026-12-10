@@ -1,0 +1,37 @@
+# Banco de dados
+
+PostgreSQL no Cloud SQL, região candidata `southamerica-east1`. A região só vale se os serviços, em especial o SQL Connect, estiverem disponíveis e compatíveis ali. Isso ainda precisa ser confirmado.
+
+O acesso de aplicação passa pelo Firebase SQL Connect. Operação administrativa e privilegiada usa integração de servidor, com identidade de serviço e permissão restrita.
+
+## Requisitos
+
+- Integridade referencial e chaves estrangeiras.
+- Identificadores UUID.
+- Índices por produto, filial e data.
+- Transações.
+- Dinheiro em `NUMERIC`/`DECIMAL`.
+- Data com timezone.
+- Histórico de alteração relevante.
+- Backup. A estratégia de recuperação ainda está em aberto.
+- Ambientes de desenvolvimento e produção separados.
+- Controle de acesso por família.
+- Referência a arquivo no Cloud Storage, não o binário no banco.
+- Resultado de pesquisa separado do histórico.
+
+## Grupos de tabelas
+
+| Grupo | Tabelas |
+| --- | --- |
+| Usuários e famílias | `users`, `families`, `family_members`, `family_location_settings` |
+| Catálogo | `products`, `brands`, `categories`, `product_equivalences`, `product_units` |
+| Supermercados | `supermarkets`, `supermarket_stores`, `supermarket_store_sources`, `supermarket_location_configs` |
+| Listas | `shopping_lists`, `shopping_list_items` |
+| Pesquisas | `price_searches`, `price_search_stores`, `price_search_results`, `price_history`, `location_validations` |
+| Coletores | `collector_configs`, `collector_executions`, `collector_execution_logs`, `collector_evidences` |
+
+O UID do Firebase Authentication aponta para `users` no PostgreSQL.
+
+Desenvolvimento local usa Firebase SQL Connect Emulator com PGlite. Quando o teste precisar de comportamento mais próximo da produção, usa PostgreSQL em Docker, conferindo a compatibilidade com o SQL Connect.
+
+Este documento não é um DDL. O schema versionado nasce na fundação (PRC-007 e PRC-008).

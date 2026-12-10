@@ -48,4 +48,4 @@ releases:
 # Deploy (§14)
 deploy:
   automatic: false                # nunca automático; só com pedido explícito
-  provider: ""                    # dado do projeto (informativo)
+  provider: "Firebase App Hosting" # frontend; deploy continua manual

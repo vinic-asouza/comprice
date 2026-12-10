@@ -1,0 +1,32 @@
+# Segurança
+
+## Identidade e permissão
+
+- Cadastro, login por e-mail e senha, recuperação de senha e sessão ficam no Firebase Authentication.
+- O UID liga o usuário ao registro em `users`.
+- Firebase App Check protege chamadas do cliente.
+- Autorização por operação no SQL Connect, mais a checagem de associação à família.
+- Workers e APIs de servidor usam conta de serviço com menor privilégio.
+- A interface não é o único lugar que verifica permissão.
+
+## Segredos e evidências
+
+- Secret Manager para segredo de produção.
+- Nada de credencial no código, no Git ou em arquivo versionado. O arquivo local de teste do Ledger Flow continua fora do Git.
+- O frontend não recebe credencial de serviço.
+- Evidência de coleta não carrega credencial, dado pessoal nem segredo.
+- Operação administrativa fica protegida.
+
+## Agentes
+
+- Sem credencial administrativa irrestrita.
+- Sem exclusão destrutiva sem aprovação.
+- Sem migration destrutiva automática.
+- Sem mudança de IAM de produção sem aprovação.
+- Sem deploy de produção sem autorização. O Ledger Flow também exige pedido explícito de deploy.
+- Sem acesso irrestrito aos dados das famílias.
+- Sem acesso irrestrito ao banco de produção por MCP.
+
+## Isolamento
+
+Desenvolvimento, homologação quando existir, e produção usam projetos separados. O agente e a aplicação de desenvolvimento não alcançam produção por configuração compartilhada.

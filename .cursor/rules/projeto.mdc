@@ -1,0 +1,43 @@
+---
+description: "Comprice: stack oficial e restrições que valem em toda sessão."
+alwaysApply: true
+---
+
+# Comprice
+
+Comprice é o produto, o repositório e o projeto no Linear. Requisitos em `knowledge/`. Leia a pasta do assunto antes de implementar.
+
+Princípio: mostrar o menor preço que der para justificar e rastrear. MVP em Marília/SP, compra presencial.
+
+## Stack
+
+- Next.js, React, TypeScript e Tailwind CSS no Firebase App Hosting.
+- Firebase Authentication, App Check e SQL Connect.
+- Cloud SQL PostgreSQL. Firestore não é o banco principal.
+- Cloud Run e Docker para API complementar e workers. Playwright é a automação dos coletores.
+- Cloud Tasks para a pesquisa. Cloud Storage para arquivos. Secret Manager para segredos.
+- Cloud Logging e Cloud Monitoring.
+- Cloud Scheduler e Pub/Sub só quando um módulo precisar.
+
+Região candidata do banco: `southamerica-east1`, ainda por confirmar. Gerenciador de pacotes: npm.
+
+## Restrições
+
+- Dinheiro em `NUMERIC`/`DECIMAL`. Data com timezone.
+- Preço sem origem, sem filial confirmada ou de delivery não entra no ranking principal.
+- Não contornar CAPTCHA, login de supermercado ou outra proteção.
+- A falha de um coletor não cancela os outros.
+- Sem credencial no Git. Sem acesso irrestrito ao banco de produção.
+- Sem migration destrutiva, mudança de IAM de produção ou deploy sem aprovação explícita.
+- Deploy não é automático. O provedor previsto do frontend é Firebase App Hosting.
+
+## Onde ler
+
+| Assunto | Arquivo |
+| --- | --- |
+| Visão e escopo | `knowledge/01_produto/visao-do-produto.md` |
+| Regras | `knowledge/02_regras-de-negocio/regras-gerais.md` |
+| Arquitetura | `knowledge/03_arquitetura/visao-geral.md` |
+| Módulos | `knowledge/04_modulos/index.md` |
+| Git | `knowledge/05_padroes/padroes-de-git.md` |
+| Decisões | `knowledge/07_decisoes-tecnicas/index.md` |

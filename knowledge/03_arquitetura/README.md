@@ -12,4 +12,11 @@ Arquivos esperados:
 - `seguranca.md`
 - `performance-e-escalabilidade.md`
 
-Não assuma stack (framework, banco, host) até ela estar documentada aqui ou visível no código.
+Stack oficial do Comprice: Firebase, SQL Connect e Cloud SQL PostgreSQL. Firestore não é o banco principal.
+
+- [visao-geral.md](visao-geral.md)
+- [banco-de-dados.md](banco-de-dados.md)
+- [api-design.md](api-design.md)
+- [infraestrutura.md](infraestrutura.md)
+- [seguranca.md](seguranca.md)
+- [performance-e-escalabilidade.md](performance-e-escalabilidade.md)
