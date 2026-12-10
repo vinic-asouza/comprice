@@ -7,6 +7,30 @@ query CurrentUser @auth(level: USER) {
   }
 }
 
+query FindUserByEmail($email: String!) @auth(level: USER) {
+  users(where: { email: { eq: $email } }) {
+    firebaseUid
+    email
+  }
+}
+
+query MyFamilyHome @auth(level: USER) {
+  familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
+    role
+    family {
+      id
+      name
+      familyMembers_on_family {
+        role
+        user {
+          email
+          displayName
+        }
+      }
+    }
+  }
+}
+
 query MyFamilies @auth(level: USER) {
   familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
     role

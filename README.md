@@ -18,7 +18,7 @@ O projeto adota o [Ledger Flow](https://github.com/vinic-asouza/ledger-flow) **2
 
 Next.js, React, TypeScript e Tailwind no Firebase App Hosting. Identidade no Firebase Authentication, dados no Cloud SQL PostgreSQL via Firebase SQL Connect. Workers em Cloud Run, fila no Cloud Tasks, arquivos no Cloud Storage. Firestore não é o banco principal.
 
-A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` só confirma que a base local sobe.
+A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` abre o acesso e, depois de entrar, a área da família: criar, convidar e ajustar a cidade. Listas e pesquisa ainda não estão na interface.
 
 ## Desenvolvimento local
 
