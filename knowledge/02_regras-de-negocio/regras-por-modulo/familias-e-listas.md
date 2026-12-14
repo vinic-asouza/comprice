@@ -10,9 +10,9 @@
 ## Catálogo
 
 - Produto tem nome, marca, categoria, descrição, código de barras quando houver, unidade, quantidade da embalagem, imagem e status.
-- Equivalência distingue idêntico, equivalente, alternativo e não comparável.
+- Equivalência distingue idêntico, equivalente, alternativo e não comparável. O tipo gravado é o informado. Dois produtos diferentes não viram idênticos sozinhos, e um produto não recebe equivalência consigo mesmo.
 - Embalagens diferentes do mesmo uso podem ser comparadas em proporção, com sinalização.
-- Normalização cobre peso, volume, quantidade, preço por unidade, preço da embalagem, quantidade mínima e arredondamento para embalagens inteiras.
+- A normalização converte a embalagem para grama, mililitro ou unidade e calcula o preço por unidade em decimal. Esse valor não é preço de filial. Quantidade mínima e arredondamento para embalagens inteiras entram no cálculo da lista, ainda não neste corte.
 
 ## Listas
 

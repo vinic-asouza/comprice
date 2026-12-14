@@ -34,4 +34,4 @@ O UID do Firebase Authentication aponta para `users` no PostgreSQL.
 
 Desenvolvimento local usa Firebase SQL Connect Emulator com PGlite. Quando o teste precisar de comportamento mais próximo da produção, usa PostgreSQL em Docker, conferindo a compatibilidade com o SQL Connect.
 
-O schema versionado de usuários e famílias está em `dataconnect/schema/schema.gql` e roda no emulador. Catálogo, listas, supermercados, pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL na nuvem.
+O schema versionado de usuários, famílias e catálogo está em `dataconnect/schema/schema.gql` e roda no emulador. Listas, supermercados, pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL na nuvem.
