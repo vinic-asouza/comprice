@@ -4,8 +4,10 @@ import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import {
   connectDataConnectEmulator,
   executeMutation,
+  executeQuery,
   getDataConnect,
   mutationRef,
+  queryRef,
 } from "firebase/data-connect";
 
 const useEmulators = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true";
@@ -33,15 +35,30 @@ if (useEmulators && !globals.__compriceEmulators) {
   globals.__compriceEmulators = true;
 }
 
-export async function linkCurrentUser(displayName: string) {
+async function withSession() {
   const current = auth.currentUser;
   if (!current) {
     throw new Error("sem sessão");
   }
   await current.getIdToken();
-  await executeMutation(
-    mutationRef(dataConnect, "EnsureCurrentUser", { displayName }),
-  );
+}
+
+export async function linkCurrentUser(displayName: string) {
+  await withSession();
+  await executeMutation(mutationRef(dataConnect, "EnsureCurrentUser", { displayName }));
+}
+
+export async function runQuery<Data>(name: string, variables?: object) {
+  await withSession();
+  const result = await executeQuery(queryRef<Data, object>(dataConnect, name, variables ?? {}), {
+    fetchPolicy: "SERVER_ONLY",
+  });
+  return result.data;
+}
+
+export async function runMutation(name: string, variables?: object) {
+  await withSession();
+  await executeMutation(mutationRef(dataConnect, name, variables ?? {}));
 }
 
 export function prepareLocalAppCheck() {

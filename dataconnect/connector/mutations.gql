@@ -54,8 +54,8 @@ mutation SetFamilyLocation($familyId: UUID!, $city: String!, $state: String!)
       role
     }
   }
-  familyLocationSettings_upsert(
-    data: { familyId: $familyId, city: $city, state: $state, country: "BR" }
+  familyLocationSettings_insert(
+    data: { family: { id: $familyId }, city: $city, state: $state, country: "BR" }
   )
 }
 

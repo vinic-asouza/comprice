@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { FormEvent, useEffect, useState } from "react";
+import { FamilyScreen } from "./family-screen";
 import { auth, linkCurrentUser, prepareLocalAppCheck } from "@/lib/firebase";
 
 type Mode = "entrar" | "criar" | "recuperar";
@@ -110,6 +111,7 @@ export function AccessScreen() {
           Sessão de <span className="font-medium">{user.email}</span>.
         </p>
         {notice ? <p>{notice}</p> : null}
+        <FamilyScreen />
         <button
           className="w-fit rounded-md bg-neutral-900 px-4 py-2 text-white"
           type="button"
