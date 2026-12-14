@@ -2,8 +2,8 @@
 
 ## Família
 
-- O administrador cria a família, convida membros e define preferências.
-- O membro age só dentro da permissão recebida.
+- O administrador cria a família, vira `ADMIN`, convida membros e define a localização.
+- O membro lê a própria família. Convite e localização ficam com o administrador. Outras edições do membro ainda não estão fechadas.
 - Listas, pesquisas e histórico visíveis são os da família.
 - A checagem de associação à família acontece no backend e no SQL Connect.
 

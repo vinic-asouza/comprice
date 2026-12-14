@@ -1,3 +1,64 @@
+mutation CreateFamily($name: String!) @auth(level: USER) @transaction {
+  query @redact {
+    users(where: { firebaseUid: { eq_expr: "auth.uid" } }) {
+      id
+    }
+  }
+  family_insert(data: { name: $name })
+  familyMember_insert(
+    data: {
+      familyId_expr: "response.family_insert.id"
+      userId_expr: "response.query.users[0].id"
+      role: ADMIN
+    }
+  )
+}
+
+mutation AddFamilyMember($familyId: UUID!, $memberUid: String!)
+  @auth(level: USER)
+  @transaction {
+  query @redact {
+    familyMembers(
+      where: {
+        familyId: { eq: $familyId }
+        user: { firebaseUid: { eq_expr: "auth.uid" } }
+        role: { eq: ADMIN }
+      }
+    ) @check(expr: "this.size() > 0", message: "Só o administrador convida.") {
+      role
+    }
+    users(where: { firebaseUid: { eq: $memberUid } }) {
+      id
+    }
+  }
+  familyMember_insert(
+    data: {
+      familyId: $familyId
+      userId_expr: "response.query.users[0].id"
+      role: MEMBER
+    }
+  )
+}
+
+mutation SetFamilyLocation($familyId: UUID!, $city: String!, $state: String!)
+  @auth(level: USER)
+  @transaction {
+  query @redact {
+    familyMembers(
+      where: {
+        familyId: { eq: $familyId }
+        user: { firebaseUid: { eq_expr: "auth.uid" } }
+        role: { eq: ADMIN }
+      }
+    ) @check(expr: "this.size() > 0", message: "Só o administrador altera a localização.") {
+      role
+    }
+  }
+  familyLocationSettings_upsert(
+    data: { familyId: $familyId, city: $city, state: $state, country: "BR" }
+  )
+}
+
 mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
   user_insert(
     data: {
