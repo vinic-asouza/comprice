@@ -59,6 +59,68 @@ mutation SetFamilyLocation($familyId: UUID!, $city: String!, $state: String!)
   )
 }
 
+mutation CreateBrand($name: String!) @auth(level: USER) {
+  brand_insert(data: { name: $name })
+}
+
+mutation CreateCategory($name: String!) @auth(level: USER) {
+  category_insert(data: { name: $name })
+}
+
+mutation CreateProduct(
+  $name: String!
+  $brandId: UUID!
+  $categoryId: UUID!
+  $description: String
+  $barcode: String
+) @auth(level: USER) {
+  product_insert(
+    data: {
+      name: $name
+      brand: { id: $brandId }
+      category: { id: $categoryId }
+      description: $description
+      barcode: $barcode
+      status: ACTIVE
+    }
+  )
+}
+
+mutation SetProductUnit(
+  $productId: UUID!
+  $dimension: MeasureDimension!
+  $packageQuantity: Float!
+  $packageLabel: String
+  $packagePrice: Float!
+) @auth(expr: "auth.uid != '' && vars.packageQuantity > 0 && vars.packagePrice >= 0") {
+  productUnit_insert(
+    data: {
+      product: { id: $productId }
+      dimension: $dimension
+      packageQuantity: $packageQuantity
+      packageLabel: $packageLabel
+      packagePrice: $packagePrice
+      unitPrice_expr: "vars.packagePrice / vars.packageQuantity"
+    }
+  )
+}
+
+mutation SetProductEquivalence(
+  $productId: UUID!
+  $relatedProductId: UUID!
+  $kind: EquivalenceKind!
+  $proportion: Float
+) @auth(expr: "auth.uid != '' && vars.productId != vars.relatedProductId") {
+  productEquivalence_insert(
+    data: {
+      product: { id: $productId }
+      relatedProduct: { id: $relatedProductId }
+      kind: $kind
+      proportion: $proportion
+    }
+  )
+}
+
 mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
   user_insert(
     data: {
