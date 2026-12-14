@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Comprice",
-  description: "Base local do Comprice. A aplicação de produto ainda não está aqui.",
+  description: "Acesso ao Comprice: entrar, criar conta ou recuperar a senha.",
 };
 
 export default function RootLayout({
