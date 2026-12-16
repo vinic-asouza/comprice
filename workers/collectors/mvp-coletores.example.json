@@ -1,0 +1,55 @@
+{
+  "queryTerm": "acucar",
+  "collectors": {
+    "mvp-1": {
+      "priceModality": "DELIVERY",
+      "storePageKind": "html-address",
+      "storePageUrl": "https://loja.example.invalid/filial",
+      "playwrightUrl": "https://loja.example.invalid/categoria",
+      "storeHints": {
+        "storeName": "Filial Norte",
+        "address": "Avenida de teste, 100",
+        "addressNumber": "100",
+        "city": "Marília",
+        "state": "SP"
+      },
+      "sources": [
+        {
+          "kind": "magento-html",
+          "url": "https://loja.example.invalid/categoria"
+        }
+      ]
+    },
+    "mvp-2": {
+      "priceModality": "DELIVERY",
+      "storePageKind": "html-address",
+      "storePageUrl": "https://loja.example.invalid/lojas",
+      "playwrightUrl": "https://loja.example.invalid/categoria",
+      "storeHints": {
+        "storeName": "Filial Jardim",
+        "address": "Avenida de teste, 200",
+        "addressNumber": "200",
+        "city": "Marília",
+        "state": "SP"
+      },
+      "sources": [
+        {
+          "kind": "jsonld-html",
+          "url": "https://loja.example.invalid/categoria"
+        }
+      ]
+    },
+    "mvp-3": {
+      "priceModality": "DELIVERY",
+      "storePageKind": "next-store",
+      "storePageUrl": "https://loja.example.invalid/loja",
+      "playwrightUrl": "https://loja.example.invalid/catalogo",
+      "sources": [
+        {
+          "kind": "vtex-catalog",
+          "url": "https://loja.example.invalid/api/catalog"
+        }
+      ]
+    }
+  }
+}
