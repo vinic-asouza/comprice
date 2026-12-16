@@ -255,6 +255,103 @@ mutation AddShoppingListItemAlternative($itemId: UUID!, $productId: UUID!) @auth
   shoppingListItemAlternative_insert(data: { item: { id: $itemId }, product: { id: $productId } })
 }
 
+mutation CreateSupermarket(
+  $name: String!
+  $officialUrl: String
+  $productUrl: String
+  $city: String
+  $state: String
+  $country: String
+  $notes: String
+) @auth(expr: "auth.uid != '' && vars.name != ''") {
+  supermarket_insert(
+    data: {
+      name: $name
+      officialUrl: $officialUrl
+      productUrl: $productUrl
+      city: $city
+      state: $state
+      country: $country
+      notes: $notes
+    }
+  )
+}
+
+mutation CreateSupermarketStore(
+  $supermarketId: UUID!
+  $name: String!
+  $address: String
+  $postalCode: String
+  $city: String
+  $state: String
+  $country: String
+  $notes: String
+) @auth(level: USER) @transaction {
+  query @redact {
+    supermarkets(where: { id: { eq: $supermarketId } }, limit: 1)
+      @check(expr: "this.size() > 0", message: "Rede não encontrada.") {
+      id
+    }
+  }
+  supermarketStore_insert(
+    data: {
+      supermarket: { id: $supermarketId }
+      name: $name
+      address: $address
+      postalCode: $postalCode
+      city: $city
+      state: $state
+      country: $country
+      notes: $notes
+    }
+  )
+}
+
+mutation CreateSupermarketStoreSource(
+  $storeId: UUID!
+  $url: String!
+  $kind: SourceKind!
+) @auth(expr: "auth.uid != '' && vars.url != ''") @transaction {
+  query @redact {
+    supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
+      @check(expr: "this.size() > 0", message: "Filial não encontrada.") {
+      id
+    }
+  }
+  supermarketStoreSource_insert(
+    data: {
+      store: { id: $storeId }
+      url: $url
+      kind: $kind
+      status: PENDING_VALIDATION
+    }
+  )
+}
+
+mutation CreateSupermarketLocationConfig(
+  $storeId: UUID!
+  $city: String
+  $state: String
+  $country: String
+  $notes: String
+) @auth(level: USER) @transaction {
+  query @redact {
+    supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
+      @check(expr: "this.size() > 0", message: "Filial não encontrada.") {
+      id
+    }
+  }
+  supermarketLocationConfig_insert(
+    data: {
+      store: { id: $storeId }
+      city: $city
+      state: $state
+      country: $country
+      notes: $notes
+    }
+  )
+}
+
 mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
   user_insert(
     data: {

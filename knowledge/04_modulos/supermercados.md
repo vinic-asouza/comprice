@@ -1,6 +1,6 @@
 # Módulo — Supermercados
 
-**Status:** especificado, sem código  
+**Status:** persistido no emulador local. Ainda sem tela.  
 **Responsabilidade:** rede, filial física, fonte de preço e configuração de localização.
 
 ## Faz
@@ -17,8 +17,8 @@
 
 ## Dados
 
-`supermarkets`, `supermarket_stores`, `supermarket_store_sources`, `supermarket_location_configs`.
+`supermarkets`, `supermarket_stores`, `supermarket_store_sources` e `supermarket_location_configs`, no schema do SQL Connect. A fonte nasce em `PENDING_VALIDATION`. Rede e filial são registros distintos. A configuração de localização fica na filial e não trata o CEP como prova da loja. Coletor e execução ainda não estão neste schema.
 
 ## Depende de
 
-Administração do sistema para o cadastro. Coletores consomem a configuração.
+Administração do sistema para o cadastro. Coletores consomem a configuração. O papel de administrador do sistema ainda não existe; neste corte a operação exige sessão.

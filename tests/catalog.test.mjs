@@ -42,5 +42,5 @@ test("o schema do catálogo não trata dois produtos como idênticos por padrão
   assert.equal(schema.includes("kind: EquivalenceKind! @default"), false);
   assert.match(mutations, /vars\.productId != vars\.relatedProductId/);
   assert.match(mutations, /unitPrice_expr: "vars\.packagePrice \/ vars\.packageQuantity"/);
-  assert.equal(mutations.includes("supermarket"), false);
+  assert.equal(mutations.includes("price_search"), false);
 });
