@@ -25,8 +25,8 @@ O ciclo de Issue é o do Ledger Flow 2.0.0: Product Analyst, Software Architect,
 
 ## O que já está no repositório
 
-A base local da [DEV-241](https://linear.app/white-space-001/issue/DEV-241/configurar-a-base-local-para-iniciar-a-implementacao) tem `apps/web`, `workers/collectors` e o projeto Firebase local `demo-comprice`. O schema do emulador, desde a DEV-243, é `users`, `families`, `family_members` e `family_location_settings` em `dataconnect/schema/schema.gql`. Não há projeto na nuvem.
+A base local da [DEV-241](https://linear.app/white-space-001/issue/DEV-241/configurar-a-base-local-para-iniciar-a-implementacao) tem `apps/web`, `workers/collectors` e o projeto Firebase local `demo-comprice`. O schema do emulador em `dataconnect/schema/schema.gql` cobre usuários, famílias, catálogo, listas e supermercados. Não há projeto na nuvem.
 
 ## O que ainda não está no repositório
 
-Schema de usuários, famílias e supermercados, autenticação funcional, coletor de preço e deploy. A árvore `workers/collectors/src/core/` do PRD continua sendo o alvo.
+Pesquisa, coletor de preço e deploy. A árvore `workers/collectors/src/core/` do PRD continua sendo o alvo.
