@@ -18,7 +18,7 @@ O projeto adota o [Ledger Flow](https://github.com/vinic-asouza/ledger-flow) **2
 
 Next.js, React, TypeScript e Tailwind. Identidade no Firebase Authentication, dados no SQL Connect sobre PostgreSQL. Na validação do MVP, Auth, schema e coleta rodam no local: emulador, worker nesta máquina e evidência em disco. App Hosting, Cloud SQL, Cloud Run, Cloud Tasks e Cloud Storage ficam para produção. Firestore não é o banco principal.
 
-A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` abre o acesso e, depois de entrar, a família, o catálogo, as listas e o cadastro de supermercado. A plataforma de coleta roda no worker local. Pesquisa e comparador ainda não estão na interface.
+A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` abre o acesso e, depois de entrar, a família, o catálogo, as listas e o cadastro de supermercado. A plataforma de coleta e os coletores do MVP rodam no worker local. Pesquisa e comparador ainda não estão na interface.
 
 ## Desenvolvimento local
 
@@ -40,9 +40,10 @@ npm run dev
 | `npm run sdk` | Gera o SDK do SQL Connect a partir do schema local |
 | `npm run worker` | Worker local da coleta |
 | `node scripts/collection-platform.mjs` | Com os emuladores no ar, prova a plataforma de coleta |
+| `node scripts/mvp-collectors.mjs` | Com os emuladores e o mapa local, prova os coletores do MVP |
 | `npm run test:e2e` | Playwright, depois de `npx playwright install` |
 
-O PostgreSQL do emulador escuta na porta 9939, não na 5432. Dados locais ficam em `.dataconnect/`, fora do Git. Evidência de coleta fica em `var/evidencias/`, fora do Git. O default local continua `demo-comprice`. Deploy não faz parte desta base.
+O PostgreSQL do emulador escuta na porta 9939, não na 5432. Dados locais ficam em `.dataconnect/`, fora do Git. Evidência de coleta fica em `var/evidencias/`, fora do Git. O mapa dos coletores do MVP fica em `var/mvp-coletores.json`, fora do Git. O default local continua `demo-comprice`. Deploy não faz parte desta base.
 
 `LICENSE` e `NOTICE` acompanham o material do Ledger Flow adotado aqui.
 
