@@ -9,12 +9,12 @@ SQL Connect não substitui validação de negócio no backend.
 | Cliente | Acesso |
 | --- | --- |
 | Next.js | Operações SQL Connect expostas ao frontend, com App Check |
-| Cloud Run (API complementar e workers) | Integração de servidor, identidade de serviço, permissão restrita |
+| Worker local | Integração de servidor no emulador, com permissão restrita |
 | Administrador do sistema | Operações de supermercado no SQL Connect, conferidas por `users.systemAdmin` |
 
-Cloud Run fica com o que não cabe numa requisição normal do frontend: API complementar, worker de coleta, processador de tarefa e serviço auxiliar.
+O worker fica com o que não cabe numa requisição normal do frontend: coleta, processador de execução e serviço auxiliar. Em produção, esse papel passa ao Cloud Run.
 
-Coleta demorada não roda dentro do HTTP que atende a tela. O fluxo é pesquisa persistida, Cloud Tasks e worker.
+Coleta demorada não roda dentro do HTTP que atende a tela. O fluxo é pesquisa persistida, execução por filial e worker local.
 
 ## Contrato de coleta
 

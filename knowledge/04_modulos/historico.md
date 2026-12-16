@@ -21,7 +21,7 @@
 
 ## Telas previstas
 
-Histórico dentro do comparador.
+Histórico dentro do comparador, no emulador durante a validação do MVP.
 
 ## Depende de
 

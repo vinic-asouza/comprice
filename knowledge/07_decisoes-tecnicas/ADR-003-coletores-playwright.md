@@ -26,7 +26,7 @@ Cada supermercado publica preço de um jeito. A coleta precisa falhar isoladamen
 
 ## Decisão
 
-Cada supermercado tem um coletor próprio, empacotado em Docker e executado no Cloud Run. Cloud Tasks distribui uma tarefa por supermercado ou filial. A ordem de fonte é API pública apropriada, dado público do site, Playwright e, por último, encarte ou PDF. Toda execução registra origem e evidência. CAPTCHA, autenticação e outras proteções não são contornadas.
+Cada supermercado tem um coletor próprio. A ordem de fonte é API pública apropriada, dado público do site, Playwright e, por último, encarte ou PDF. Toda execução registra origem e evidência. CAPTCHA, autenticação e outras proteções não são contornadas. O runtime da validação do MVP é local, conforme a ADR-005. Cloud Run e Cloud Tasks ficam para produção.
 
 ## Opções consideradas
 
@@ -44,9 +44,10 @@ Cada rede publica preço de um jeito e não há um contrato público único. A s
 
 ## Consequências
 
-- A árvore `workers/collectors/` ainda será criada.
+- A árvore `workers/collectors/src/core/` ainda será criada.
 - Retry, concorrência e timeout terão números na implementação. O requisito de idempotência e de falha isolada já vale.
 - O Playwright do worker não é o Playwright MCP usado para testar a interface.
+- Empacotar o worker em Docker e executá-lo no Cloud Run não é condição para validar o MVP.
 
 ## Conformidade
 

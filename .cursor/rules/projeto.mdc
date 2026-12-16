@@ -11,15 +11,17 @@ Princípio: mostrar o menor preço que der para justificar e rastrear. MVP em Ma
 
 ## Stack
 
-- Next.js, React, TypeScript e Tailwind CSS no Firebase App Hosting.
+- Next.js, React, TypeScript e Tailwind CSS. App Hosting publica o frontend quando houver deploy.
 - Firebase Authentication, App Check e SQL Connect.
-- Cloud SQL PostgreSQL. Firestore não é o banco principal.
-- Cloud Run e Docker para API complementar e workers. Playwright é a automação dos coletores.
-- Cloud Tasks para a pesquisa. Cloud Storage para arquivos. Secret Manager para segredos.
-- Cloud Logging e Cloud Monitoring.
+- PostgreSQL. No caminho atual, o emulador SQL Connect com PGlite. Cloud SQL entra com o ambiente de nuvem. Firestore não é o banco principal.
+- Playwright é a automação dos coletores. Na validação do MVP, o worker roda nesta máquina. Cloud Run e Docker ficam para produção.
+- A pesquisa dispara uma execução por filial. No caminho atual, a fila e o status ficam no emulador. Cloud Tasks entra com a nuvem.
+- Evidência local em disco, fora do Git. Cloud Storage entra com a nuvem.
+- Secret Manager guarda segredo quando o ambiente de nuvem existir. Sem credencial no Git.
+- Cloud Logging e Cloud Monitoring entram com o primeiro serviço implantado.
 - Cloud Scheduler e Pub/Sub só quando um módulo precisar.
 
-Região candidata do banco: `southamerica-east1`, ainda por confirmar. Gerenciador de pacotes: npm.
+Região do banco na nuvem: `southamerica-east1`, já disponível para o SQL Connect. Gerenciador de pacotes: npm.
 
 ## Restrições
 

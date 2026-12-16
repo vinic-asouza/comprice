@@ -8,7 +8,7 @@ Coletor, além disso: origem identificável, filial e modalidade verificadas, pr
 
 - Emuladores Firebase para autenticação e SQL Connect.
 - Testes do frontend e, quando a tela existir, Playwright de interface. Esse Playwright não é o dos coletores.
-- Workers exercitados localmente, inclusive falha de um coletor.
+- Workers exercitados localmente, inclusive falha de um coletor e evidência gravada fora do Git.
 - Integração mais próxima da produção com PostgreSQL em Docker, se o emulador não cobrir o caso.
 
 Lint e compilação fazem parte do fechamento. Não há runner escolhido ainda, porque o código ainda não existe.

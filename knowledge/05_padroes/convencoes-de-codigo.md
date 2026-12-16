@@ -1,12 +1,12 @@
 # Convenções de código
 
-O código de aplicação ainda não existe. As convenções abaixo já valem para a fundação.
+As convenções abaixo valem para o código já existente e para o que ainda será escrito.
 
 - TypeScript em frontend, SQL Connect e workers.
 - Next.js e React no frontend. Tailwind CSS na interface.
 - Módulos de coletor independentes, um diretório por supermercado.
 - Responsabilidades separadas: UI, operação de dados, worker e validação de negócio.
-- Sem segredo no código. Configuração sensível vem do Secret Manager ou do ambiente local, fora do Git.
+- Sem segredo no código. Configuração sensível vem do ambiente local ou, em produção, do Secret Manager, fora do Git.
 - Dinheiro não usa ponto flutuante binário.
 - Identificadores de pesquisa e de execução atravessam logs e registros.
 - Não contornar CAPTCHA, autenticação de supermercado ou outro controle de acesso.

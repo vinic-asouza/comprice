@@ -27,7 +27,7 @@ O Cursor é o ambiente de desenvolvimento. Os agentes precisam ler a arquitetura
 
 O ciclo de Issue é o do Ledger Flow 2.0.0. Schema, coletores e infraestrutura são implementação e arquitetura dentro desses papéis, com a base em `knowledge/`. MCPs de desenvolvimento: Firebase, Google Cloud, GitHub, Playwright e Context7. Onde não houver ferramenta MCP, vale a CLI oficial. O gerenciador de pacotes é o npm.
 
-Local e desenvolvimento podem ser alterados pelo agente. Produção é leitura e diagnóstico até aprovação explícita. Deploy nunca é automático.
+Local pode ser alterado pelo agente. Desenvolvimento na nuvem, quando for pedido, também. Produção é leitura e diagnóstico até aprovação explícita. Deploy nunca é automático.
 
 ## Opções consideradas
 

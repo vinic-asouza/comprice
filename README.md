@@ -16,9 +16,9 @@ O projeto adota o [Ledger Flow](https://github.com/vinic-asouza/ledger-flow) **2
 
 ## Stack
 
-Next.js, React, TypeScript e Tailwind no Firebase App Hosting. Identidade no Firebase Authentication, dados no Cloud SQL PostgreSQL via Firebase SQL Connect. Workers em Cloud Run, fila no Cloud Tasks, arquivos no Cloud Storage. Firestore não é o banco principal.
+Next.js, React, TypeScript e Tailwind. Identidade no Firebase Authentication, dados no SQL Connect sobre PostgreSQL. Na validação do MVP, Auth, schema e coleta rodam no local: emulador, worker nesta máquina e evidência em disco. App Hosting, Cloud SQL, Cloud Run, Cloud Tasks e Cloud Storage ficam para produção. Firestore não é o banco principal.
 
-A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` abre o acesso e, depois de entrar, a família e o catálogo: busca, detalhe, marcas, categorias e equivalências. Listas e pesquisa ainda não estão na interface.
+A visão, as regras, a arquitetura e as decisões estão em `knowledge/`. A aplicação web em `apps/web` abre o acesso e, depois de entrar, a família, o catálogo, as listas e o cadastro de supermercado. Pesquisa e coleta ainda não estão na interface.
 
 ## Desenvolvimento local
 
@@ -41,7 +41,7 @@ npm run dev
 | `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
 | `npm run test:e2e` | Playwright, depois de `npx playwright install` |
 
-O PostgreSQL do emulador escuta na porta 9939, não na 5432. Dados locais ficam em `.dataconnect/`, fora do Git. Não há projeto Firebase nem Cloud SQL na nuvem. Deploy não faz parte desta base.
+O PostgreSQL do emulador escuta na porta 9939, não na 5432. Dados locais ficam em `.dataconnect/`, fora do Git. Evidência de coleta, quando existir, fica em `var/evidencias/`, fora do Git. O default local continua `demo-comprice`. Deploy não faz parte desta base.
 
 `LICENSE` e `NOTICE` acompanham o material do Ledger Flow adotado aqui.
 

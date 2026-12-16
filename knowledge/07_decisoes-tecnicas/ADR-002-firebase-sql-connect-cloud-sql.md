@@ -28,7 +28,7 @@ O produto precisa de conta de usuário, aplicação web, dados relacionais com i
 
 Firebase é a plataforma de aplicação. Cloud SQL PostgreSQL é o banco central. Firebase SQL Connect é a camada de schema, query, mutation, SDK e autorização. Authentication identifica pelo UID. App Check protege o cliente. App Hosting publica o Next.js. Firestore não é o banco principal.
 
-Cloud Run, Cloud Tasks, Cloud Storage, Secret Manager, Cloud Logging e Cloud Monitoring entram na função descrita em `knowledge/03_arquitetura/infraestrutura.md`. Cloud Scheduler e Pub/Sub ficam de fora até um módulo precisar.
+Cloud Run, Cloud Tasks, Cloud Storage, Secret Manager, Cloud Logging e Cloud Monitoring entram na função descrita em `knowledge/03_arquitetura/infraestrutura.md`, quando o ambiente de nuvem existir. Na validação do MVP, Auth, SQL Connect e o schema rodam no emulador. A coleta local segue a ADR-005. Cloud Scheduler e Pub/Sub ficam de fora até um módulo precisar.
 
 ## Opções consideradas
 
@@ -46,10 +46,10 @@ Listas, equivalências, filiais e histórico são relacionais. O PRD fecha SQL C
 
 ## Consequências
 
-- A região `southamerica-east1` é a primeira candidata, não uma região já comprovada.
-- O acesso administrativo dos workers ao SQL Connect ainda será detalhado.
-- Projetos Firebase de desenvolvimento e produção serão separados.
-- O schema ainda não está no repositório.
+- A região `southamerica-east1` está disponível para o SQL Connect. Cloud SQL de nuvem continua adiado até haver faturamento e pedido de ambiente.
+- O acesso administrativo dos workers ao SQL Connect, no caminho local, usa o emulador.
+- O projeto `comprice-dev` existe e permanece separado de produção. O dia a dia continua em `demo-comprice`.
+- O schema de usuários, famílias, catálogo, listas e supermercados está em `dataconnect/schema/schema.gql`.
 
 ## Conformidade
 

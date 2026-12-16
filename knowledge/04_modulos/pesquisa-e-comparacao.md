@@ -23,7 +23,7 @@
 
 ## Telas previstas
 
-Pesquisa em andamento, resultados por produto, resultados por supermercado, melhor combinação e evidências.
+Pesquisa em andamento, resultados por produto, resultados por supermercado, melhor combinação e evidências. A validação do MVP usa o emulador e a coleta local.
 
 ## Depende de
 

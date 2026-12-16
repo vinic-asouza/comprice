@@ -8,12 +8,12 @@
 - Cadastro, listagem e avanço de estado de supermercado exigem `users.systemAdmin`. O administrador da família não ganha esse acesso. O cliente não promove a própria conta.
 - Firebase App Check protege chamadas do cliente.
 - Autorização por operação no SQL Connect, mais a checagem de associação à família.
-- Workers e APIs de servidor usam conta de serviço com menor privilégio.
+- Workers e APIs de servidor usam identidade restrita. Conta de serviço de menor privilégio entra com o ambiente de nuvem.
 - A interface não é o único lugar que verifica permissão.
 
 ## Segredos e evidências
 
-- Secret Manager para segredo de produção.
+- Secret Manager para segredo de produção, quando o ambiente de nuvem existir. No caminho local, o segredo fica no ambiente, fora do Git.
 - Nada de credencial no código, no Git ou em arquivo versionado. O arquivo local de teste do Ledger Flow continua fora do Git.
 - O frontend não recebe credencial de serviço.
 - Evidência de coleta não carrega credencial, dado pessoal nem segredo.
@@ -31,4 +31,4 @@
 
 ## Isolamento
 
-Desenvolvimento, homologação quando existir, e produção usam projetos separados. O agente e a aplicação de desenvolvimento não alcançam produção por configuração compartilhada.
+O dia a dia usa o emulador `demo-comprice`. O projeto `comprice-dev` não é o default local. Produção, quando existir, usa projeto próprio. O agente e a aplicação local não alcançam produção por configuração compartilhada.
