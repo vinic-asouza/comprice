@@ -94,3 +94,29 @@ type ProductEquivalence @table(name: "product_equivalences", key: "id") @unique(
   proportion: Float @col(dataType: "numeric(14,4)")
   createdAt: Timestamp! @default(expr: "request.time")
 }
+
+type ShoppingList @table(name: "shopping_lists", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  family: Family!
+  name: String! @col(dataType: "varchar(160)")
+  createdAt: Timestamp! @default(expr: "request.time")
+  updatedAt: Timestamp! @default(expr: "request.time")
+}
+
+type ShoppingListItem @table(name: "shopping_list_items", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  list: ShoppingList!
+  product: Product!
+  preferredBrand: Brand
+  quantity: Float! @col(dataType: "numeric(14,4)")
+  packagesNeeded: Int!
+  targetCost: Float! @col(dataType: "numeric(14,4)")
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type ShoppingListItemAlternative
+  @table(name: "shopping_list_item_alternatives", key: ["item", "product"]) {
+  item: ShoppingListItem!
+  product: Product!
+  createdAt: Timestamp! @default(expr: "request.time")
+}

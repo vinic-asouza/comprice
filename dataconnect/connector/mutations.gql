@@ -121,6 +121,138 @@ mutation SetProductEquivalence(
   )
 }
 
+mutation CreateShoppingList($familyId: UUID!, $name: String!) @auth(level: USER) @transaction {
+  query @redact {
+    familyMembers(
+      where: { familyId: { eq: $familyId }, user: { firebaseUid: { eq_expr: "auth.uid" } } }
+    ) @check(expr: "this.size() > 0", message: "Só membro da família cria a lista.") {
+      role
+    }
+  }
+  shoppingList_insert(data: { family: { id: $familyId }, name: $name })
+}
+
+mutation RenameShoppingList($listId: UUID!, $name: String!) @auth(level: USER) @transaction {
+  query @redact {
+    shoppingLists(
+      where: {
+        id: { eq: $listId }
+        family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } }
+      }
+    ) @check(expr: "this.size() > 0", message: "Lista fora da família.") {
+      id
+    }
+  }
+  shoppingList_update(id: $listId, data: { name: $name })
+}
+
+mutation DeleteShoppingList($listId: UUID!) @auth(level: USER) @transaction {
+  query @redact {
+    shoppingLists(
+      where: {
+        id: { eq: $listId }
+        family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } }
+      }
+    ) @check(expr: "this.size() > 0", message: "Lista fora da família.") {
+      id
+    }
+  }
+  shoppingList_delete(id: $listId)
+}
+
+mutation AddShoppingListItem(
+  $listId: UUID!
+  $productId: UUID!
+  $quantity: Float!
+  $packagesNeeded: Int!
+  $preferredBrandId: UUID
+) @auth(expr: "auth.uid != '' && vars.quantity > 0 && vars.packagesNeeded > 0") @transaction {
+  query @redact {
+    shoppingLists(
+      where: {
+        id: { eq: $listId }
+        family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } }
+      }
+    ) @check(expr: "this.size() > 0", message: "Lista fora da família.") {
+      id
+    }
+    productUnits(where: { productId: { eq: $productId } }, limit: 1)
+      @check(expr: "this.size() > 0 && double(vars.packagesNeeded) * this[0].packageQuantity >= vars.quantity && double(vars.packagesNeeded - 1) * this[0].packageQuantity < vars.quantity", message: "A quantidade pede outro número de embalagens.") {
+      packageQuantity
+      packagePrice
+    }
+  }
+  shoppingListItem_insert(
+    data: {
+      list: { id: $listId }
+      product: { id: $productId }
+      preferredBrand: { id: $preferredBrandId }
+      quantity: $quantity
+      packagesNeeded: $packagesNeeded
+      targetCost_expr: "double(vars.packagesNeeded) * response.query.productUnits[0].packagePrice"
+    }
+  )
+}
+
+mutation UpdateShoppingListItem(
+  $itemId: UUID!
+  $quantity: Float!
+  $packagesNeeded: Int!
+  $preferredBrandId: UUID
+) @auth(expr: "auth.uid != '' && vars.quantity > 0 && vars.packagesNeeded > 0") @transaction {
+  query @redact {
+    shoppingListItems(
+      where: {
+        id: { eq: $itemId }
+        list: { family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } } }
+      }
+    ) @check(expr: "this.size() > 0", message: "Item fora da família.") {
+      product { id }
+    }
+    productUnits(where: { product: { id: { eq_expr: "response.query.shoppingListItems[0].product.id" } } }, limit: 1)
+      @check(expr: "this.size() > 0 && double(vars.packagesNeeded) * this[0].packageQuantity >= vars.quantity && double(vars.packagesNeeded - 1) * this[0].packageQuantity < vars.quantity", message: "A quantidade pede outro número de embalagens.") {
+      packagePrice
+    }
+  }
+  shoppingListItem_update(
+    id: $itemId
+    data: {
+      quantity: $quantity
+      packagesNeeded: $packagesNeeded
+      preferredBrand: { id: $preferredBrandId }
+      targetCost_expr: "double(vars.packagesNeeded) * response.query.productUnits[0].packagePrice"
+    }
+  )
+}
+
+mutation RemoveShoppingListItem($itemId: UUID!) @auth(level: USER) @transaction {
+  query @redact {
+    shoppingListItems(
+      where: {
+        id: { eq: $itemId }
+        list: { family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } } }
+      }
+    ) @check(expr: "this.size() > 0", message: "Item fora da família.") {
+      id
+    }
+  }
+  shoppingListItem_delete(id: $itemId)
+}
+
+mutation AddShoppingListItemAlternative($itemId: UUID!, $productId: UUID!) @auth(level: USER) @transaction {
+  query @redact {
+    shoppingListItems(
+      where: {
+        id: { eq: $itemId }
+        list: { family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } } }
+      }
+    ) @check(expr: "this.size() > 0 && this[0].product.id != vars.productId", message: "Alternativa inválida para este item.") {
+      product { id }
+    }
+  }
+  shoppingListItemAlternative_insert(data: { item: { id: $itemId }, product: { id: $productId } })
+}
+
 mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
   user_insert(
     data: {

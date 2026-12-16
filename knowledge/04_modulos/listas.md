@@ -1,6 +1,6 @@
 # Módulo — Listas
 
-**Status:** especificado, sem código  
+**Status:** persistido no emulador local. Ainda sem tela.  
 **Responsabilidade:** lista de compras da família e os itens, quantidades, marca preferida e alternativas.
 
 ## Faz
@@ -17,7 +17,7 @@
 
 ## Dados
 
-`shopping_lists`, `shopping_list_items`.
+`shopping_lists`, `shopping_list_items` e `shopping_list_item_alternatives`. A lista pertence à família. Membro lê e edita. Outra família não lê. A quantidade fica na unidade base. `packagesNeeded` é o menor inteiro de embalagens que cobre a quantidade. `targetCost` usa o preço de referência da embalagem e não é preço de loja.
 
 ## Telas previstas
 
