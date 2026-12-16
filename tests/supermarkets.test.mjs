@@ -29,6 +29,4 @@ test("o schema separa rede, filial, fonte e configuração de localização", ()
   assert.match(mutations, /status: PENDING_VALIDATION/);
   assert.match(mutations, /vars.status != 'ACTIVE'/);
   assert.match(mutations, /@auth\(level: NO_ACCESS\)/);
-  assert.equal(mutations.includes("collector_executions"), false);
-  assert.equal(schema.includes("collector_configs"), false);
 });

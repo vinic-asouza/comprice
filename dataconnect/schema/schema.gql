@@ -38,6 +38,27 @@ enum SourceKind {
   PDF
 }
 
+enum CollectorExecutionStatus {
+  PENDING
+  RUNNING
+  RETRY
+  SUCCEEDED
+  FAILED
+  TIMED_OUT
+}
+
+enum LocationClassification {
+  STORE_CONFIRMED
+  REGION_CONFIRMED
+  UNVERIFIED
+}
+
+enum CollectionModality {
+  IN_STORE
+  DELIVERY
+  UNKNOWN
+}
+
 type User @table(name: "users", key: "id") {
   id: UUID! @default(expr: "uuidV4()")
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
@@ -180,5 +201,57 @@ type SupermarketLocationConfig @table(name: "supermarket_location_configs", key:
   state: String @col(dataType: "varchar(2)")
   country: String @col(dataType: "varchar(2)")
   notes: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type CollectorConfig @table(name: "collector_configs", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  supermarket: Supermarket!
+  collectorKey: String! @col(dataType: "varchar(80)") @unique
+  timeoutMs: Int! @default(value: 30000)
+  maxAttempts: Int! @default(value: 3)
+  concurrency: Int! @default(value: 2)
+  enabled: Boolean! @default(value: true)
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type CollectorExecution @table(name: "collector_executions", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  searchId: UUID
+  supermarket: Supermarket!
+  store: SupermarketStore!
+  config: CollectorConfig
+  collectorKey: String! @col(dataType: "varchar(80)") @index
+  status: CollectorExecutionStatus! @default(value: PENDING) @index
+  attemptCount: Int! @default(value: 0)
+  idempotencyKey: String! @col(dataType: "varchar(160)") @unique
+  originUrl: String @col(dataType: "varchar(500)")
+  method: String @col(dataType: "varchar(40)")
+  modality: CollectionModality
+  classification: LocationClassification
+  packagePrice: Float @col(dataType: "numeric(14,4)")
+  unitPrice: Float @col(dataType: "numeric(14,6)")
+  failureReason: String
+  startedAt: Timestamp
+  finishedAt: Timestamp
+  collectedAt: Timestamp
+  createdAt: Timestamp! @default(expr: "request.time") @index
+}
+
+type CollectorExecutionLog @table(name: "collector_execution_logs", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  execution: CollectorExecution!
+  level: String! @col(dataType: "varchar(16)")
+  message: String!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type CollectorEvidence @table(name: "collector_evidences", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  execution: CollectorExecution! @unique
+  fileRef: String! @col(dataType: "varchar(400)")
+  originUrl: String @col(dataType: "varchar(500)")
+  method: String @col(dataType: "varchar(40)")
+  collectedAt: Timestamp! @default(expr: "request.time")
   createdAt: Timestamp! @default(expr: "request.time")
 }

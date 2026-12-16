@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "lint": "node --check src/index.js"
+    "lint": "node --check src/index.js && node --check src/processors/index.js && node --check src/core/collector-factory.js && node --check src/core/dataconnect.js && node --check src/core/evidence-store.js && node --check src/core/location-validator.js && node --check src/core/price-normalizer.js && node --check src/supermarkets/example/success.js && node --check src/supermarkets/example/fail.js"
   }
 }

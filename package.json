@@ -17,6 +17,7 @@
     "emulators:exec": "firebase emulators:exec --only auth,dataconnect --project demo-comprice \"node -e \\\"console.log('emulators-ok')\\\"\"",
     "sdk": "firebase dataconnect:sdk:generate --project demo-comprice",
     "worker": "npm run start -w @comprice/collectors",
+    "worker:once": "WORKER_ONCE=1 node workers/collectors/src/index.js --once",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
