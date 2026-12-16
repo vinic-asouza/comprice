@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.js",
-    "lint": "node --check src/index.js && node --check src/processors/index.js && node --check src/core/collector-factory.js && node --check src/core/dataconnect.js && node --check src/core/evidence-store.js && node --check src/core/location-validator.js && node --check src/core/price-normalizer.js && node --check src/supermarkets/example/success.js && node --check src/supermarkets/example/fail.js"
+    "lint": "node --check src/index.js && node --check src/processors/index.js && node --check src/core/collector-factory.js && node --check src/core/dataconnect.js && node --check src/core/evidence-store.js && node --check src/core/location-validator.js && node --check src/core/price-normalizer.js && node --check src/core/public-http.js && node --check src/core/profile-store.js && node --check src/core/source-parsers.js && node --check src/core/playwright-page.js && node --check src/core/mvp-collect.js && node --check src/supermarkets/example/success.js && node --check src/supermarkets/example/fail.js && node --check src/supermarkets/mvp-1/index.js && node --check src/supermarkets/mvp-2/index.js && node --check src/supermarkets/mvp-3/index.js"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
   }
 }

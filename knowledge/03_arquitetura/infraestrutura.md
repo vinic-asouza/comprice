@@ -53,8 +53,9 @@ Scripts na raiz, a partir da DEV-241:
 | `npm run worker` | Worker local da coleta |
 | `npm run worker:once` | Processa a fila local e encerra |
 | `node scripts/collection-platform.mjs` | Com os emuladores no ar, prova sucesso com evidência e falha isolada |
+| `node scripts/mvp-collectors.mjs` | Com os emuladores e o mapa local, prova os coletores do MVP |
 
-A evidência local fica em `var/evidencias/`, fora do Git. Construir a imagem do worker fica para quando o Docker e a produção precisarem. Não há script de deploy.
+A evidência local fica em `var/evidencias/`, fora do Git. O mapa dos coletores do MVP fica em `var/mvp-coletores.json`, também fora do Git. Construir a imagem do worker fica para quando o Docker e a produção precisarem. Não há script de deploy.
 
 Gerenciador de pacotes: npm.
 

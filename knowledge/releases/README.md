@@ -19,6 +19,7 @@ O detalhe operacional de cada demanda continua no Linear.
 
 | Versão | Data | Status | Arquivo |
 | --- | --- | --- | --- |
+| v0.15.0 | 2026-12-16 | Em revisão | [v0.15.0-2026-12-16.md](v0.15.0-2026-12-16.md) |
 | v0.14.0 | 2026-12-16 | Em revisão | [v0.14.0-2026-12-16.md](v0.14.0-2026-12-16.md) |
 | v0.13.0 | 2026-12-16 | Em revisão | [v0.13.0-2026-12-16.md](v0.13.0-2026-12-16.md) |
 | v0.12.0 | 2026-12-16 | Em revisão | [v0.12.0-2026-12-16.md](v0.12.0-2026-12-16.md) |

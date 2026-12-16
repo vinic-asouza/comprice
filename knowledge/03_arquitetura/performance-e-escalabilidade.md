@@ -11,4 +11,4 @@ A escala cresce com a região e com o número de coletas. O MVP não antecipa fi
 - Logs estruturados por pesquisa e por execução, com identificadores rastreáveis.
 - Métricas de produção, quando o ambiente existir, usam Cloud Monitoring.
 
-Os números locais da plataforma estão fechados. Coletor de rede real ainda pode revisar timeout e concorrência quando o Playwright entrar.
+Os números locais da plataforma estão fechados. A prova dos coletores do MVP pode subir o timeout da execução quando a fonte pública exigir.
