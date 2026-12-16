@@ -1,6 +1,6 @@
 # Módulo — Coletores
 
-**Status:** especificado, sem código de coleta  
+**Status:** plataforma local no emulador. Coletor de rede real ainda não.  
 **Responsabilidade:** buscar preços em fontes permitidas, normalizar, validar filial e modalidade e registrar evidência.
 
 ## Faz
@@ -19,7 +19,7 @@
 - Rodar dentro da requisição HTTP do frontend.
 - Exigir Cloud Tasks, Cloud Run ou Cloud Storage para fechar a validação local.
 
-## Alvo de pastas
+## Pastas
 
 ```text
 workers/
@@ -27,13 +27,13 @@ workers/
     ├── src/
     │   ├── core/
     │   ├── supermarkets/
-    │   │   └── <rede>/
+    │   │   └── example/
     │   ├── processors/
-    │   │   └── index.ts
+    │   │   └── index.js
     └── Dockerfile
 ```
 
-Hoje existem `workers/collectors/src/index.js` e o Dockerfile. `core/`, `supermarkets/` e `processors/` ainda não existem.
+O núcleo local tem factory, validador de localização, normalizador de preço e evidência em disco. Os coletores `example-success` e `example-fail` provam o contrato. Coletor de rede real entra na Issue seguinte.
 
 ## Dados
 
@@ -41,7 +41,9 @@ Hoje existem `workers/collectors/src/index.js` e o Dockerfile. `core/`, `superma
 
 ## Execução
 
-A pesquisa grava uma execução por filial. O worker local processa a fila, com retry, timeout, concorrência e idempotência. Cada pesquisa e cada execução têm identificador próprio. Em produção, Cloud Tasks e Cloud Run podem assumir o mesmo contrato.
+A fila é `collector_executions` no emulador. O worker local processa uma tarefa por filial, com timeout 30s, 3 tentativas e concorrência 2, configuráveis. Cada execução tem identificador próprio. `searchId` fica opcional até a pesquisa existir. Em produção, Cloud Tasks e Cloud Run podem assumir o mesmo contrato.
+
+A prova local é `node scripts/collection-platform.mjs`, com os emuladores no ar.
 
 ## Depende de
 

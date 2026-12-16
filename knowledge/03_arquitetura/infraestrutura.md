@@ -50,7 +50,9 @@ Scripts na raiz, a partir da DEV-241:
 | `npm run build` | Compila a aplicação |
 | `npm run emulators` | Auth e SQL Connect com PGlite. Postgres do emulador na porta 9939 |
 | `npm run sdk` | Gera o SDK do conector local |
-| `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
+| `npm run worker` | Worker local da coleta |
+| `npm run worker:once` | Processa a fila local e encerra |
+| `node scripts/collection-platform.mjs` | Com os emuladores no ar, prova sucesso com evidência e falha isolada |
 
 A evidência local fica em `var/evidencias/`, fora do Git. Construir a imagem do worker fica para quando o Docker e a produção precisarem. Não há script de deploy.
 

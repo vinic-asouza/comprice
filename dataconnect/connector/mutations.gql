@@ -409,3 +409,141 @@ mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
     }
   )
 }
+
+mutation CreateCollectorConfig(
+  $supermarketId: UUID!
+  $collectorKey: String!
+  $timeoutMs: Int
+  $maxAttempts: Int
+  $concurrency: Int
+) @auth(level: NO_ACCESS) {
+  collectorConfig_insert(
+    data: {
+      supermarket: { id: $supermarketId }
+      collectorKey: $collectorKey
+      timeoutMs: $timeoutMs
+      maxAttempts: $maxAttempts
+      concurrency: $concurrency
+    }
+  )
+}
+
+mutation EnqueueCollectorExecution(
+  $supermarketId: UUID!
+  $storeId: UUID!
+  $configId: UUID
+  $collectorKey: String!
+  $idempotencyKey: String!
+  $searchId: UUID
+) @auth(level: NO_ACCESS) {
+  collectorExecution_insert(
+    data: {
+      supermarket: { id: $supermarketId }
+      store: { id: $storeId }
+      config: { id: $configId }
+      collectorKey: $collectorKey
+      idempotencyKey: $idempotencyKey
+      searchId: $searchId
+      status: PENDING
+      attemptCount: 0
+    }
+  )
+}
+
+mutation ClaimCollectorExecution($executionId: UUID!) @auth(level: NO_ACCESS) {
+  collectorExecution_updateMany(
+    where: {
+      id: { eq: $executionId }
+      status: { in: [PENDING, RETRY] }
+    }
+    data: { status: RUNNING, startedAt_expr: "request.time" }
+  )
+}
+
+mutation IncrementCollectorAttempt($executionId: UUID!, $attemptCount: Int!)
+  @auth(level: NO_ACCESS) {
+  collectorExecution_update(
+    id: $executionId
+    data: { attemptCount: $attemptCount }
+  )
+}
+
+mutation CompleteCollectorExecution(
+  $executionId: UUID!
+  $originUrl: String
+  $method: String
+  $modality: CollectionModality
+  $classification: LocationClassification
+  $packagePrice: Float
+  $unitPrice: Float
+  $collectedAt: Timestamp
+) @auth(level: NO_ACCESS) {
+  collectorExecution_update(
+    id: $executionId
+    data: {
+      status: SUCCEEDED
+      originUrl: $originUrl
+      method: $method
+      modality: $modality
+      classification: $classification
+      packagePrice: $packagePrice
+      unitPrice: $unitPrice
+      collectedAt: $collectedAt
+      finishedAt_expr: "request.time"
+      failureReason: null
+    }
+  )
+}
+
+mutation RetryCollectorExecution($executionId: UUID!, $failureReason: String!)
+  @auth(level: NO_ACCESS) {
+  collectorExecution_update(
+    id: $executionId
+    data: { status: RETRY, failureReason: $failureReason }
+  )
+}
+
+mutation FailCollectorExecution(
+  $executionId: UUID!
+  $status: CollectorExecutionStatus!
+  $failureReason: String!
+) @auth(level: NO_ACCESS) {
+  collectorExecution_update(
+    id: $executionId
+    data: {
+      status: $status
+      failureReason: $failureReason
+      finishedAt_expr: "request.time"
+    }
+  )
+}
+
+mutation AppendCollectorExecutionLog(
+  $executionId: UUID!
+  $level: String!
+  $message: String!
+) @auth(level: NO_ACCESS) {
+  collectorExecutionLog_insert(
+    data: {
+      execution: { id: $executionId }
+      level: $level
+      message: $message
+    }
+  )
+}
+
+mutation SaveCollectorEvidence(
+  $executionId: UUID!
+  $fileRef: String!
+  $originUrl: String
+  $method: String
+) @auth(level: NO_ACCESS) {
+  collectorEvidence_insert(
+    data: {
+      execution: { id: $executionId }
+      fileRef: $fileRef
+      originUrl: $originUrl
+      method: $method
+    }
+  )
+}

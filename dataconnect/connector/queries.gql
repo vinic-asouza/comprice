@@ -214,3 +214,111 @@ query MyFamilies @auth(level: USER) {
     }
   }
 }
+
+query ListPendingCollectorExecutions($limit: Int!) @auth(level: NO_ACCESS) {
+  collectorExecutions(
+    where: { status: { in: [PENDING, RETRY] } }
+    limit: $limit
+    orderBy: { createdAt: ASC }
+  ) {
+    id
+    searchId
+    collectorKey
+    status
+    attemptCount
+    idempotencyKey
+    supermarket { id name city state }
+    store { id name address postalCode city state country }
+    config { id timeoutMs maxAttempts concurrency enabled collectorKey }
+  }
+}
+
+query CollectorExecutionByIdempotency($idempotencyKey: String!) @auth(level: NO_ACCESS) {
+  collectorExecutions(where: { idempotencyKey: { eq: $idempotencyKey } }, limit: 1) {
+    id
+    status
+    classification
+    attemptCount
+    collectorEvidence_on_execution { id fileRef }
+  }
+}
+
+query CollectorExecutionRuntime($executionId: UUID!) @auth(level: NO_ACCESS) {
+  collectorExecutions(where: { id: { eq: $executionId } }, limit: 1) {
+    id
+    searchId
+    collectorKey
+    status
+    attemptCount
+    idempotencyKey
+    classification
+    supermarket { id name city state }
+    store { id name address postalCode city state country }
+    config { id timeoutMs maxAttempts concurrency enabled collectorKey }
+    collectorEvidence_on_execution { id fileRef }
+  }
+}
+
+query ListCollectorExecutions @auth(level: USER) {
+  users(
+    where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta as execuções.") {
+    id
+  }
+  collectorExecutions(limit: 50, orderBy: { createdAt: DESC }) {
+    id
+    searchId
+    collectorKey
+    status
+    attemptCount
+    classification
+    modality
+    failureReason
+    createdAt
+    store { id name }
+    supermarket { id name }
+  }
+}
+
+query CollectorExecutionDetail($executionId: UUID!) @auth(level: USER) {
+  users(
+    where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta a execução.") {
+    id
+  }
+  collectorExecutions(where: { id: { eq: $executionId } }, limit: 1) {
+    id
+    searchId
+    collectorKey
+    status
+    attemptCount
+    idempotencyKey
+    originUrl
+    method
+    modality
+    classification
+    packagePrice
+    unitPrice
+    failureReason
+    startedAt
+    finishedAt
+    collectedAt
+    store { id name city state }
+    supermarket { id name }
+    collectorExecutionLogs_on_execution(limit: 50, orderBy: { createdAt: ASC }) {
+      id
+      level
+      message
+      createdAt
+    }
+    collectorEvidence_on_execution {
+      id
+      fileRef
+      originUrl
+      method
+      collectedAt
+    }
+  }
+}
