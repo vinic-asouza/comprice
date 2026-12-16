@@ -1,6 +1,6 @@
 # Jornadas de usuário
 
-As jornadas abaixo saem do PRD v3.0. Acesso, família e catálogo já têm tela local.
+As jornadas abaixo saem do PRD v3.0. Acesso, família, catálogo e lista já têm tela local.
 
 ## Entrar e organizar a família
 
@@ -11,8 +11,8 @@ As jornadas abaixo saem do PRD v3.0. Acesso, família e catálogo já têm tela 
 ## Montar a lista
 
 1. Busca produtos no catálogo e abre o detalhe, com marca, categoria e equivalências. O cadastro escolhe o tipo da relação.
-2. Cria uma lista, adiciona produtos, define quantidade, marca preferida e alternativas aceitáveis.
-3. Compartilha a lista com a família. Membros autorizados editam a mesma lista.
+2. Cria uma lista, adiciona produtos, define quantidade, marca preferida e alternativas aceitáveis. A quantidade pode ser informada em kg, g, l, ml ou un, e a tela grava na unidade base.
+3. A lista da família fica visível para os membros. O membro autorizado vê e edita a mesma lista. O custo-alvo aparece como referência do catálogo.
 
 ## Pesquisar e comparar
 
