@@ -26,7 +26,7 @@ O acesso de aplicação passa pelo Firebase SQL Connect. Operação administrati
 | Usuários e famílias | `users`, `families`, `family_members`, `family_location_settings` |
 | Catálogo | `products`, `brands`, `categories`, `product_equivalences`, `product_units` |
 | Supermercados | `supermarkets`, `supermarket_stores`, `supermarket_store_sources`, `supermarket_location_configs` |
-| Listas | `shopping_lists`, `shopping_list_items` |
+| Listas | `shopping_lists`, `shopping_list_items`, `shopping_list_item_alternatives` |
 | Pesquisas | `price_searches`, `price_search_stores`, `price_search_results`, `price_history`, `location_validations` |
 | Coletores | `collector_configs`, `collector_executions`, `collector_execution_logs`, `collector_evidences` |
 
@@ -34,4 +34,4 @@ O UID do Firebase Authentication aponta para `users` no PostgreSQL.
 
 Desenvolvimento local usa Firebase SQL Connect Emulator com PGlite. Quando o teste precisar de comportamento mais próximo da produção, usa PostgreSQL em Docker, conferindo a compatibilidade com o SQL Connect.
 
-O schema versionado de usuários, famílias e catálogo está em `dataconnect/schema/schema.gql` e roda no emulador. Listas, supermercados, pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL na nuvem.
+O schema versionado de usuários, famílias, catálogo e listas está em `dataconnect/schema/schema.gql` e roda no emulador. Supermercados, pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL na nuvem.

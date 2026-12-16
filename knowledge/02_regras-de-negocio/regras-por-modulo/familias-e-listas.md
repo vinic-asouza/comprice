@@ -17,5 +17,6 @@
 ## Listas
 
 - Criar, editar, excluir, compartilhar, incluir e remover produtos, alterar quantidade, marcar marca preferida e aceitar alternativas.
-- O cálculo usa embalagens inteiras e o custo total necessário para a quantidade pedida.
+- Neste corte, compartilhar significa a lista da família ficar visível e editável para os membros. Outra família não lê nem altera.
+- A quantidade do item está na unidade base. O cálculo sobe para embalagens inteiras. O custo-alvo usa o preço de referência do catálogo, ainda sem preço de loja.
 - A lista pode ter pesquisas associadas.
