@@ -5,6 +5,7 @@
 - Cadastro, login por e-mail e senha, recuperação de senha e sessão ficam no Firebase Authentication.
 - O UID liga o usuário ao registro em `users`. No emulador, `EnsureCurrentUser` grava `auth.uid`. O App Check de debug fica no cliente e ainda não é exigido pelo SQL Connect.
 - A listagem geral de usuários não é pública. Família, convite, localização e lista só passam pela associação no SQL Connect.
+- Cadastro, listagem e avanço de estado de supermercado exigem `users.systemAdmin`. O administrador da família não ganha esse acesso. O cliente não promove a própria conta.
 - Firebase App Check protege chamadas do cliente.
 - Autorização por operação no SQL Connect, mais a checagem de associação à família.
 - Workers e APIs de servidor usam conta de serviço com menor privilégio.

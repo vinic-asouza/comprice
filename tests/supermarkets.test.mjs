@@ -25,7 +25,10 @@ test("o schema separa rede, filial, fonte e configuração de localização", ()
     assert.match(schema, new RegExp(status));
   }
   assert.match(schema, /status: IntegrationStatus! @default\(value: PENDING_VALIDATION\)/);
+  assert.match(schema, /systemAdmin: Boolean! @default\(value: false\)/);
   assert.match(mutations, /status: PENDING_VALIDATION/);
+  assert.match(mutations, /vars.status != 'ACTIVE'/);
+  assert.match(mutations, /@auth\(level: NO_ACCESS\)/);
   assert.equal(mutations.includes("collector_executions"), false);
   assert.equal(schema.includes("collector_configs"), false);
 });

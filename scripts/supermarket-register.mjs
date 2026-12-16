@@ -42,26 +42,79 @@ async function must(idToken, query, variables) {
   return result.payload.data;
 }
 
-const signedUp = await authPost("accounts:signUp", {
-  email: `mercado-${Date.now()}@example.com`,
-  password: `Local-${Date.now()}-Comprice`,
-  returnSecureToken: true,
-});
-const idToken = signedUp.idToken;
+async function signUp(prefix) {
+  const signedUp = await authPost("accounts:signUp", {
+    email: `${prefix}-${Date.now()}@example.com`,
+    password: `Local-${Date.now()}-Comprice`,
+    returnSecureToken: true,
+  });
+  return signedUp;
+}
+
+async function grant(email) {
+  const response = await fetch(dataConnectUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer owner",
+    },
+    body: JSON.stringify({
+      query: `mutation GrantSystemAdmin($email: String!) @auth(level: NO_ACCESS) {
+        user_updateMany(where: { email: { eq: $email } }, data: { systemAdmin: true })
+      }`,
+      variables: { email },
+    }),
+  });
+  const payload = await response.json();
+  if (!response.ok || payload.errors?.length || payload.data?.user_updateMany !== 1) {
+    throw new Error(JSON.stringify(payload.errors ?? payload));
+  }
+}
+
+const admin = await signUp("mercado");
+const common = await signUp("comum");
 
 await must(
-  idToken,
+  admin.idToken,
   `mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
     user_insert(data: { firebaseUid_expr: "auth.uid", email_expr: "auth.token.email", displayName: $displayName })
   }`,
   { displayName: "Cadastro" },
 );
+await must(
+  common.idToken,
+  `mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {
+    user_insert(data: { firebaseUid_expr: "auth.uid", email_expr: "auth.token.email", displayName: $displayName })
+  }`,
+  { displayName: "Comum" },
+);
+
+const denied = await graphql(
+  common.idToken,
+  `mutation CreateSupermarket($name: String!) @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
+    query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a rede.") { id }
+    }
+    supermarket_insert(data: { name: $name })
+  }`,
+  { name: "Rede comum" },
+);
+if (denied.ok) {
+  throw new Error("conta comum não pode cadastrar rede");
+}
+
+await grant(admin.email);
 
 const stamp = Date.now();
 const network = await must(
-  idToken,
+  admin.idToken,
   `mutation CreateSupermarket($name: String!, $officialUrl: String, $productUrl: String, $city: String, $state: String, $country: String)
-    @auth(expr: "auth.uid != '' && vars.name != ''") {
+    @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
+    query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a rede.") { id }
+    }
     supermarket_insert(data: {
       name: $name
       officialUrl: $officialUrl
@@ -82,10 +135,12 @@ const network = await must(
 );
 
 const store = await must(
-  idToken,
+  admin.idToken,
   `mutation CreateSupermarketStore($supermarketId: UUID!, $name: String!, $address: String, $postalCode: String, $city: String, $state: String, $country: String)
-    @auth(level: USER) {
+    @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
     query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a filial.") { id }
       supermarkets(where: { id: { eq: $supermarketId } }, limit: 1)
         @check(expr: "this.size() > 0", message: "Rede não encontrada.") { id }
     }
@@ -110,11 +165,13 @@ const store = await must(
   },
 );
 
-await must(
-  idToken,
+const source = await must(
+  admin.idToken,
   `mutation CreateSupermarketStoreSource($storeId: UUID!, $url: String!, $kind: SourceKind!)
-    @auth(expr: "auth.uid != '' && vars.url != ''") {
+    @auth(expr: "auth.uid != '' && vars.url != ''") @transaction {
     query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a fonte.") { id }
       supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
         @check(expr: "this.size() > 0", message: "Filial não encontrada.") { id }
     }
@@ -133,10 +190,12 @@ await must(
 );
 
 await must(
-  idToken,
+  admin.idToken,
   `mutation CreateSupermarketLocationConfig($storeId: UUID!, $city: String, $state: String, $country: String, $notes: String)
-    @auth(level: USER) {
+    @auth(level: USER) @transaction {
     query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema grava a localização.") { id }
       supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
         @check(expr: "this.size() > 0", message: "Filial não encontrada.") { id }
     }
@@ -158,8 +217,10 @@ await must(
 );
 
 const detail = await must(
-  idToken,
+  admin.idToken,
   `query SupermarketDetail($supermarketId: UUID!) @auth(level: USER) {
+    users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+      @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta supermercados.") { id }
     supermarkets(where: { id: { eq: $supermarketId } }, limit: 1) {
       id
       name
@@ -167,6 +228,7 @@ const detail = await must(
         id
         name
         supermarketStoreSources_on_store(limit: 20) {
+          id
           url
           status
         }
@@ -190,10 +252,46 @@ if (savedSource.status === "ACTIVE") {
   throw new Error("a URL cadastrada não pode nascer ativa");
 }
 
-const missing = await graphql(
-  idToken,
-  `mutation CreateSupermarketStore($supermarketId: UUID!, $name: String!) @auth(level: USER) {
+await must(
+  admin.idToken,
+  `mutation UpdateSupermarketStoreSourceStatus($sourceId: UUID!, $status: IntegrationStatus!)
+    @auth(level: USER) @transaction {
     query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0 && vars.status != 'ACTIVE'", message: "Só o administrador do sistema altera a fonte, e ACTIVE exige teste.") { id }
+      supermarketStoreSources(where: { id: { eq: $sourceId } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Fonte não encontrada.") { id }
+    }
+    supermarketStoreSource_update(id: $sourceId, data: { status: $status })
+  }`,
+  { sourceId: savedSource.id, status: "DISCOVERING" },
+);
+
+const active = await graphql(
+  admin.idToken,
+  `mutation UpdateSupermarketStoreSourceStatus($sourceId: UUID!, $status: IntegrationStatus!)
+    @auth(level: USER) @transaction {
+    query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0 && vars.status != 'ACTIVE'", message: "Só o administrador do sistema altera a fonte, e ACTIVE exige teste.") { id }
+      supermarketStoreSources(where: { id: { eq: $sourceId } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Fonte não encontrada.") { id }
+    }
+    supermarketStoreSource_update(id: $sourceId, data: { status: $status })
+  }`,
+  { sourceId: savedSource.id, status: "ACTIVE" },
+);
+if (active.ok) {
+  throw new Error("ACTIVE não pode ser gravado neste corte");
+}
+
+const missing = await graphql(
+  admin.idToken,
+  `mutation CreateSupermarketStore($supermarketId: UUID!, $name: String!)
+    @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
+    query @redact {
+      users(where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }, limit: 1)
+        @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a filial.") { id }
       supermarkets(where: { id: { eq: $supermarketId } }, limit: 1)
         @check(expr: "this.size() > 0", message: "Rede não encontrada.") { id }
     }

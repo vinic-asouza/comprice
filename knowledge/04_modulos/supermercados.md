@@ -1,6 +1,6 @@
 # Módulo — Supermercados
 
-**Status:** persistido no emulador local. Ainda sem tela.  
+**Status:** persistido no emulador local. O administrador do sistema cadastra rede, filial e fonte na tela.  
 **Responsabilidade:** rede, filial física, fonte de preço e configuração de localização.
 
 ## Faz
@@ -21,4 +21,4 @@
 
 ## Depende de
 
-Administração do sistema para o cadastro. Coletores consomem a configuração. O papel de administrador do sistema ainda não existe; neste corte a operação exige sessão.
+Administração do sistema para o cadastro. Coletores consomem a configuração. A leitura, o cadastro e o avanço de estado exigem `users.systemAdmin`. A tela não oferece `ACTIVE`, e o avanço manual também recusa esse estado. Cadastrar a URL não executa coletor.

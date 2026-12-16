@@ -30,7 +30,7 @@ O acesso de aplicação passa pelo Firebase SQL Connect. Operação administrati
 | Pesquisas | `price_searches`, `price_search_stores`, `price_search_results`, `price_history`, `location_validations` |
 | Coletores | `collector_configs`, `collector_executions`, `collector_execution_logs`, `collector_evidences` |
 
-O UID do Firebase Authentication aponta para `users` no PostgreSQL.
+O UID do Firebase Authentication aponta para `users` no PostgreSQL. `users.systemAdmin` marca o administrador do sistema. O padrão é falso. O papel da família não promove esse campo.
 
 Desenvolvimento local usa Firebase SQL Connect Emulator com PGlite. Quando o teste precisar de comportamento mais próximo da produção, usa PostgreSQL em Docker, conferindo a compatibilidade com o SQL Connect.
 

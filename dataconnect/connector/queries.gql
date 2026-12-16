@@ -4,6 +4,13 @@ query CurrentUser @auth(level: USER) {
     firebaseUid
     email
     displayName
+    systemAdmin
+  }
+}
+
+query CurrentSystemAdmin @auth(level: USER) {
+  users(where: { firebaseUid: { eq_expr: "auth.uid" } }, limit: 1) {
+    systemAdmin
   }
 }
 
@@ -144,7 +151,28 @@ query ShoppingListDetail($listId: UUID!) @auth(level: USER) {
   }
 }
 
+query ListSupermarkets @auth(level: USER) {
+  users(
+    where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta supermercados.") {
+    id
+  }
+  supermarkets(limit: 50, orderBy: { name: ASC }) {
+    id
+    name
+    city
+    state
+  }
+}
+
 query SupermarketDetail($supermarketId: UUID!) @auth(level: USER) {
+  users(
+    where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta supermercados.") {
+    id
+  }
   supermarkets(where: { id: { eq: $supermarketId } }, limit: 1) {
     id
     name

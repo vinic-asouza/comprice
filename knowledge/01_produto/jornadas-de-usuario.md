@@ -1,6 +1,6 @@
 # Jornadas de usuário
 
-As jornadas abaixo saem do PRD v3.0. Acesso, família, catálogo e lista já têm tela local.
+As jornadas abaixo saem do PRD v3.0. Acesso, família, catálogo, lista e o cadastro de supermercado já têm tela local.
 
 ## Entrar e organizar a família
 
@@ -27,4 +27,4 @@ Consulta períodos de 7, 30, 60 e 90 dias. Cada preço mostra a data da coleta e
 
 ## Administrar integrações
 
-O administrador do sistema cadastra rede, filial e fontes. O assistente percorre `PENDING_VALIDATION` → `DISCOVERING` → `COLLECTOR_REQUIRED` → `TESTING` → `ACTIVE`, com `INACTIVE` e `ERROR` à parte. Ele mostra páginas públicas, possíveis APIs, catálogos, encartes e a evidência de localização, pede teste e só ativa com aprovação administrativa.
+O administrador do sistema cadastra rede, filial e fontes na tela local. A fonte nasce em `PENDING_VALIDATION`. Cadastrar a URL não ativa o coletor. Ele pode avançar o estado à mão, sem `ACTIVE`. O assistente completo percorre `PENDING_VALIDATION` → `DISCOVERING` → `COLLECTOR_REQUIRED` → `TESTING` → `ACTIVE`, com `INACTIVE` e `ERROR` à parte. Ele mostra páginas públicas, possíveis APIs, catálogos, encartes e a evidência de localização, pede teste e só ativa com aprovação administrativa. Coletor, teste e ativação ainda não estão nesta tela.

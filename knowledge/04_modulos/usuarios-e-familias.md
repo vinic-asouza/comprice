@@ -17,7 +17,7 @@
 
 ## Dados
 
-`users`, `families`, `family_members`, `family_location_settings`.
+`users`, `families`, `family_members`, `family_location_settings`. `users.systemAdmin` é o administrador do sistema e não se confunde com o `ADMIN` da família.
 
 ## Telas previstas
 
