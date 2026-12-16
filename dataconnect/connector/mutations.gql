@@ -263,7 +263,15 @@ mutation CreateSupermarket(
   $state: String
   $country: String
   $notes: String
-) @auth(expr: "auth.uid != '' && vars.name != ''") {
+) @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
+  query @redact {
+    users(
+      where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a rede.") {
+      id
+    }
+  }
   supermarket_insert(
     data: {
       name: $name
@@ -286,8 +294,14 @@ mutation CreateSupermarketStore(
   $state: String
   $country: String
   $notes: String
-) @auth(level: USER) @transaction {
+) @auth(expr: "auth.uid != '' && vars.name != ''") @transaction {
   query @redact {
+    users(
+      where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a filial.") {
+      id
+    }
     supermarkets(where: { id: { eq: $supermarketId } }, limit: 1)
       @check(expr: "this.size() > 0", message: "Rede não encontrada.") {
       id
@@ -313,6 +327,12 @@ mutation CreateSupermarketStoreSource(
   $kind: SourceKind!
 ) @auth(expr: "auth.uid != '' && vars.url != ''") @transaction {
   query @redact {
+    users(
+      where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema cadastra a fonte.") {
+      id
+    }
     supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
       @check(expr: "this.size() > 0", message: "Filial não encontrada.") {
       id
@@ -336,6 +356,12 @@ mutation CreateSupermarketLocationConfig(
   $notes: String
 ) @auth(level: USER) @transaction {
   query @redact {
+    users(
+      where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema grava a localização.") {
+      id
+    }
     supermarketStores(where: { id: { eq: $storeId } }, limit: 1)
       @check(expr: "this.size() > 0", message: "Filial não encontrada.") {
       id
@@ -350,6 +376,28 @@ mutation CreateSupermarketLocationConfig(
       notes: $notes
     }
   )
+}
+
+mutation UpdateSupermarketStoreSourceStatus($sourceId: UUID!, $status: IntegrationStatus!)
+  @auth(level: USER)
+  @transaction {
+  query @redact {
+    users(
+      where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+      limit: 1
+    ) @check(expr: "this.size() > 0 && vars.status != 'ACTIVE'", message: "Só o administrador do sistema altera a fonte, e ACTIVE exige teste.") {
+      id
+    }
+    supermarketStoreSources(where: { id: { eq: $sourceId } }, limit: 1)
+      @check(expr: "this.size() > 0", message: "Fonte não encontrada.") {
+      id
+    }
+  }
+  supermarketStoreSource_update(id: $sourceId, data: { status: $status })
+}
+
+mutation GrantSystemAdmin($email: String!) @auth(level: NO_ACCESS) {
+  user_updateMany(where: { email: { eq: $email } }, data: { systemAdmin: true })
 }
 
 mutation EnsureCurrentUser($displayName: String) @auth(level: USER) {

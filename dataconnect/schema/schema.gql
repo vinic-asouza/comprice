@@ -43,6 +43,7 @@ type User @table(name: "users", key: "id") {
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
   email: String @col(dataType: "varchar(320)")
   displayName: String
+  systemAdmin: Boolean! @default(value: false)
   createdAt: Timestamp! @default(expr: "request.time")
 }
 
