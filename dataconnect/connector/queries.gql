@@ -108,6 +108,42 @@ query ProductRelation($productId: UUID!, $relatedProductId: UUID!) @auth(level: 
   }
 }
 
+query MyShoppingLists @auth(level: USER) {
+  shoppingLists(
+    where: { family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } } }
+    limit: 50
+    orderBy: { updatedAt: DESC }
+  ) {
+    id
+    name
+    family { id name }
+  }
+}
+
+query ShoppingListDetail($listId: UUID!) @auth(level: USER) {
+  shoppingLists(
+    where: {
+      id: { eq: $listId }
+      family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } }
+    }
+    limit: 1
+  ) {
+    id
+    name
+    shoppingListItems_on_list(limit: 50) {
+      id
+      quantity
+      packagesNeeded
+      targetCost
+      product { id name }
+      preferredBrand { id name }
+      shoppingListItemAlternatives_on_item(limit: 20) {
+        product { id name }
+      }
+    }
+  }
+}
+
 query MyFamilies @auth(level: USER) {
   familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
     role
