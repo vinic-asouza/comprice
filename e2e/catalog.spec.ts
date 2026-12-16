@@ -52,5 +52,5 @@ test("busca um produto e abre o detalhe com a equivalência", async ({ page }) =
   await expect(page.getByText(`Marca: ${brand}`)).toBeVisible();
   await expect(page.getByText(`Categoria: ${category}`)).toBeVisible();
   await expect(page.getByText(`${riceSmall} · Equivalente · proporção 5`)).toBeVisible();
-  await expect(page.getByText("Não é preço de supermercado.")).toBeVisible();
+  await expect(page.getByText("Esse preço só normaliza a embalagem. Não é preço de supermercado.")).toBeVisible();
 });

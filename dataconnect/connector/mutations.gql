@@ -196,6 +196,7 @@ mutation AddShoppingListItem(
 
 mutation UpdateShoppingListItem(
   $itemId: UUID!
+  $productId: UUID!
   $quantity: Float!
   $packagesNeeded: Int!
   $preferredBrandId: UUID
@@ -206,11 +207,12 @@ mutation UpdateShoppingListItem(
         id: { eq: $itemId }
         list: { family: { familyMembers_on_family: { exist: { user: { firebaseUid: { eq_expr: "auth.uid" } } } } } }
       }
-    ) @check(expr: "this.size() > 0", message: "Item fora da família.") {
+    ) @check(expr: "this.size() > 0 && this[0].product.id == vars.productId", message: "Item fora da família.") {
       product { id }
     }
-    productUnits(where: { product: { id: { eq_expr: "response.query.shoppingListItems[0].product.id" } } }, limit: 1)
+    productUnits(where: { productId: { eq: $productId } }, limit: 1)
       @check(expr: "this.size() > 0 && double(vars.packagesNeeded) * this[0].packageQuantity >= vars.quantity && double(vars.packagesNeeded - 1) * this[0].packageQuantity < vars.quantity", message: "A quantidade pede outro número de embalagens.") {
+      packageQuantity
       packagePrice
     }
   }
