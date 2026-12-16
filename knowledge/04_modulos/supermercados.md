@@ -17,7 +17,7 @@
 
 ## Dados
 
-`supermarkets`, `supermarket_stores`, `supermarket_store_sources` e `supermarket_location_configs`, no schema do SQL Connect. A fonte nasce em `PENDING_VALIDATION`. Rede e filial são registros distintos. A configuração de localização fica na filial e não trata o CEP como prova da loja. Coletor e execução ainda não estão neste schema.
+`supermarkets`, `supermarket_stores`, `supermarket_store_sources` e `supermarket_location_configs`, no schema do SQL Connect. A fonte nasce em `PENDING_VALIDATION`. Rede e filial são registros distintos. A configuração de localização fica na filial e não trata o CEP como prova da loja. A execução da coleta fica nas tabelas do módulo de coletores.
 
 ## Depende de
 

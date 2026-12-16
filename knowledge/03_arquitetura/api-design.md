@@ -18,7 +18,7 @@ Coleta demorada não roda dentro do HTTP que atende a tela. O fluxo é pesquisa 
 
 ## Contrato de coleta
 
-O worker recebe produtos e contexto da pesquisa e devolve resultado padronizado, já com origem, filial, modalidade, preço normalizado e evidência. A interface prevista no PRD vive em `workers/collectors/src/core/` (`collector.interface`, factory, contexto e validador de localização, normalizador de preço e classificador de fonte). Essa pasta ainda não existe.
+O worker recebe o contexto da filial e devolve resultado padronizado, já com origem, filial, modalidade, preço normalizado e evidência. O núcleo local vive em `workers/collectors/src/core/`: factory, validador de localização, normalizador de preço e evidência. A escrita da fila fica em operações `NO_ACCESS`. A leitura administrativa exige `users.systemAdmin`.
 
 ## Consultas
 
