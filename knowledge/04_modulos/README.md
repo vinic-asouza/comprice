@@ -6,6 +6,6 @@ Um documento permanente por módulo / bounded context.
 - Novo módulo: use `knowledge/00_meta/templates/template-modulo.md`
 - Destino: `knowledge/04_modulos/[nome].md`
 
-Descreva a estrutura de arquivos **real** deste repositório. O código ainda não existe; os módulos abaixo registram o alvo do PRD.
+Descreva a estrutura de arquivos **real** deste repositório. Acesso, família, catálogo, listas e supermercados já existem no emulador. Coleta, pesquisa e histórico ainda registram o alvo.
 
 Índice: [index.md](index.md).

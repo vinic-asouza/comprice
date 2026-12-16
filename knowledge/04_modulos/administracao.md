@@ -18,10 +18,10 @@
 
 ## Telas previstas
 
-Supermercados, filiais, fontes, coletores, execuções, logs, evidências e testes de integração. Dashboard do usuário fica na área da família; o dashboard operacional deste módulo é o de integrações.
+Supermercados, filiais, fontes, coletores, execuções, logs, evidências e testes de integração. Dashboard do usuário fica na área da família; o dashboard operacional deste módulo é o de integrações. Na validação do MVP, logs e evidências são locais.
 
 ## Depende de
 
-Supermercados, coletores, catálogo, Cloud Logging e Cloud Storage.
+Supermercados, coletores e catálogo. Cloud Logging e Cloud Storage entram com a nuvem.
 
 O papel fica em `users.systemAdmin` e não vem do `ADMIN` da família. A promoção de uma conta fica fora da tela. No emulador local, a prova marca a conta de teste sem gravar credencial no Git.

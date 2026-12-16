@@ -1,6 +1,6 @@
 # Firebase
 
-Plataforma principal de aplicação. Projetos de desenvolvimento e de produção ainda não foram criados e devem ser separados.
+Plataforma principal de aplicação. O dia a dia usa o emulador `demo-comprice`. O projeto `comprice-dev` existe e fica separado de produção. Produção ainda não foi criada.
 
 | Produto | Uso no Comprice |
 | --- | --- |

@@ -17,7 +17,7 @@ As jornadas abaixo saem do PRD v3.0. Acesso, família, catálogo, lista e o cada
 ## Pesquisar e comparar
 
 1. O usuário pede a pesquisa manualmente. Escolhe a lista, os supermercados, as filiais disponíveis, a preferência de marca e as alternativas equivalentes.
-2. Acompanha o progresso. Cada supermercado coleta de forma independente.
+2. Acompanha o progresso. Cada supermercado coleta de forma independente, no worker local durante a validação do MVP.
 3. Vê o resultado por produto (preço da embalagem, preço por unidade, condições, confiança, evidência e data) e por supermercado (total estimado, encontrados, não encontrados, equivalentes e economia).
 4. Pode receber uma sugestão de distribuição da lista entre lojas, considerando custo, quantidade de lojas, disponibilidade, equivalência, validade e confiança.
 

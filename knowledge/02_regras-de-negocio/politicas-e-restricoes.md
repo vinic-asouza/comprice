@@ -11,11 +11,11 @@
 
 ## Dados
 
-- Segredos ficam no Secret Manager. Código, GitHub e arquivos versionados não guardam credencial.
+- Segredos de produção ficam no Secret Manager, quando o ambiente de nuvem existir. No caminho local, o segredo fica no ambiente. Código, GitHub e arquivos versionados não guardam credencial.
 - Evidências não guardam credencial, dado pessoal nem segredo.
-- O banco guarda referência e metadado de arquivo. O binário fica no Cloud Storage.
+- O banco guarda referência e metadado de arquivo. Na validação do MVP, o binário fica em disco local, fora do Git. Em produção, no Cloud Storage.
 - Não armazenar dado pessoal que a função não precise.
-- Ambientes de desenvolvimento, homologação (quando existir) e produção são isolados. Desenvolvimento não acessa produção por acidente.
+- O caminho local, a homologação (quando existir) e a produção são isolados. O dia a dia não acessa produção por acidente.
 
 ## Acesso
 

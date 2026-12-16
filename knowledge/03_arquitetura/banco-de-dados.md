@@ -1,6 +1,6 @@
 # Banco de dados
 
-PostgreSQL no Cloud SQL, região candidata `southamerica-east1`. A região só vale se os serviços, em especial o SQL Connect, estiverem disponíveis e compatíveis ali. Isso ainda precisa ser confirmado.
+PostgreSQL acessado pelo SQL Connect. Na validação do MVP, o banco é o PGlite do emulador. Cloud SQL de nuvem, quando existir, usa `southamerica-east1`, região já disponível para o SQL Connect.
 
 O acesso de aplicação passa pelo Firebase SQL Connect. Operação administrativa e privilegiada usa integração de servidor, com identidade de serviço e permissão restrita.
 
@@ -16,7 +16,7 @@ O acesso de aplicação passa pelo Firebase SQL Connect. Operação administrati
 - Backup. A estratégia de recuperação ainda está em aberto.
 - Ambientes de desenvolvimento e produção separados.
 - Controle de acesso por família.
-- Referência a arquivo no Cloud Storage, não o binário no banco.
+- Referência a arquivo, não o binário no banco. Na validação do MVP, o arquivo fica em disco local. Em produção, no Cloud Storage.
 - Resultado de pesquisa separado do histórico.
 
 ## Grupos de tabelas
@@ -34,4 +34,4 @@ O UID do Firebase Authentication aponta para `users` no PostgreSQL. `users.syste
 
 Desenvolvimento local usa Firebase SQL Connect Emulator com PGlite. Quando o teste precisar de comportamento mais próximo da produção, usa PostgreSQL em Docker, conferindo a compatibilidade com o SQL Connect.
 
-O schema versionado de usuários, famílias, catálogo, listas e supermercados está em `dataconnect/schema/schema.gql` e roda no emulador. Pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL na nuvem.
+O schema versionado de usuários, famílias, catálogo, listas e supermercados está em `dataconnect/schema/schema.gql` e roda no emulador. Pesquisas e coletores ainda não estão nesse arquivo. Não há Cloud SQL de desenvolvimento ligado ao dia a dia.

@@ -18,7 +18,7 @@
 | Produto alternativo | Opção aceitável definida na lista. Não é tratado como idêntico. |
 | Produto não comparável | Não entra na comparação como se fosse o mesmo item. |
 | Preço por unidade | Preço normalizado por peso, volume ou unidade, distinto do preço da embalagem. |
-| Evidência | Registro rastreável da coleta: origem, horário, método, filial, modalidade e dados extraídos. |
+| Evidência | Registro rastreável da coleta: origem, horário, método, filial, modalidade e dados extraídos. Na validação do MVP, o arquivo fica em disco local. |
 | Confiança | Grau com que o resultado pode entrar na comparação, derivado da validação. |
 | SQL Connect | Camada Firebase de schema, queries, mutations e autorização sobre o PostgreSQL. |
 | Pesquisa | Pedido manual do usuário para cotar uma lista. |

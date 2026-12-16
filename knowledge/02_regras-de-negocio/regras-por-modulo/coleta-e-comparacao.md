@@ -2,7 +2,7 @@
 
 ## Quem coleta
 
-Cada supermercado tem um coletor independente. A falha de um não cancela os outros.
+Cada supermercado tem um coletor independente. A falha de um não cancela os outros. Na validação do MVP, a coleta roda no worker local. A tela não espera o Playwright.
 
 Prioridade das fontes:
 

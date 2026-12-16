@@ -1,6 +1,6 @@
 # Módulos
 
-Bounded contexts do Comprice. Nenhum deles tem código no repositório ainda. O layout citado é o alvo do PRD.
+Bounded contexts do Comprice. Acesso, família, catálogo, listas e supermercados já têm código no emulador. Coleta, pesquisa, histórico e o restante da administração ainda são o alvo. A validação do MVP segue a ADR-005.
 
 | Módulo | Documento |
 | --- | --- |

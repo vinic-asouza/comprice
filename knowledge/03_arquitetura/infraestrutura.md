@@ -1,19 +1,20 @@
 # Infraestrutura
 
-| Camada | Tecnologia | Função |
+A validação do MVP usa o ambiente local. A tabela abaixo separa o caminho atual do alvo de produção.
+
+| Camada | Validação do MVP | Produção, quando aprovada |
 | --- | --- | --- |
-| Frontend | Next.js, React, TypeScript, Tailwind CSS | Aplicação web |
-| Hospedagem web | Firebase App Hosting | Deploy do Next.js, ligado ao GitHub, com ambientes e variáveis |
-| Identidade | Firebase Authentication | E-mail e senha, recuperação, sessão, UID |
-| Proteção do cliente | Firebase App Check | Chamadas vindas do app |
-| Dados | Firebase SQL Connect | GraphQL e SDKs tipados sobre o PostgreSQL |
-| Banco | Cloud SQL PostgreSQL | Persistência |
-| Processamento | Cloud Run | APIs e workers em Docker |
-| Filas | Cloud Tasks | Uma tarefa por supermercado ou filial, com retry, concorrência, timeout, autenticação entre serviços, idempotência e status |
-| Arquivos | Cloud Storage | Evidências, capturas permitidas, encartes, PDFs e imagens |
-| Segredos | Secret Manager | Credenciais e configuração sensível |
-| Observabilidade | Cloud Logging e Cloud Monitoring | Logs, falhas, latência, recurso e execução de worker |
-| Versão | Git e GitHub | Código, branches e review |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS | Firebase App Hosting |
+| Identidade | Firebase Authentication no emulador | Firebase Authentication |
+| Proteção do cliente | App Check de debug | Firebase App Check |
+| Dados | SQL Connect no emulador | Firebase SQL Connect |
+| Banco | PGlite | Cloud SQL PostgreSQL |
+| Processamento | Worker local, Playwright no coletor | Cloud Run e Docker |
+| Fila | Uma execução por filial, persistida no emulador | Cloud Tasks |
+| Arquivos | Disco local, fora do Git | Cloud Storage |
+| Segredos | Ambiente local, fora do Git | Secret Manager |
+| Observabilidade | Log local por pesquisa e execução | Cloud Logging e Cloud Monitoring |
+| Versão | Git e GitHub | Git e GitHub |
 
 Cloud Scheduler e Pub/Sub constam como capacidade futura. Não entram na fundação.
 
@@ -23,16 +24,16 @@ Playwright dentro do worker é a biblioteca de coleta. O Playwright usado pelo a
 
 | Ambiente | Uso | Agente |
 | --- | --- | --- |
-| Local | Leitura, escrita, testes e execução | Livre no workspace |
-| Desenvolvimento | Criar e alterar recurso | Permitido |
+| Local | Leitura, escrita, testes, coleta e execução do MVP | Livre no workspace |
+| Desenvolvimento na nuvem | Adiado até haver faturamento e pedido explícito | Não bloqueia a validação local |
 | Homologação | Teste e deploy controlado | Quando o ambiente existir |
 | Produção | Leitura e diagnóstico | Escrita e deploy só com aprovação |
 
-Cada ambiente tem projeto e configuração próprios.
+O projeto `comprice-dev` existe e não é o default local. Produção, quando existir, usa projeto próprio.
 
 ## Região
 
-Primeira opção a avaliar: `southamerica-east1`. Depende da disponibilidade e da compatibilidade entre SQL Connect e Cloud SQL.
+`southamerica-east1` está disponível para o SQL Connect. Cloud SQL de nuvem só será criado quando o ambiente de nuvem for pedido.
 
 ## Desenvolvimento local
 
@@ -51,7 +52,7 @@ Scripts na raiz, a partir da DEV-241:
 | `npm run sdk` | Gera o SDK do conector local |
 | `npm run worker` | Sobe o pacote de workers, ainda sem coletor |
 
-Construir a imagem do worker fica para quando o Docker estiver disponível. Não há script de deploy.
+A evidência local fica em `var/evidencias/`, fora do Git. Construir a imagem do worker fica para quando o Docker e a produção precisarem. Não há script de deploy.
 
 Gerenciador de pacotes: npm.
 
@@ -62,11 +63,11 @@ São ferramentas do Cursor, não componentes de produção.
 | MCP | Uso |
 | --- | --- |
 | Firebase | Projetos, Auth, SQL Connect e App Hosting |
-| Google Cloud | Cloud Run, Cloud SQL, Storage, Logging, Monitoring e IAM, no que a ferramenta cobrir |
+| Google Cloud | Consulta dos serviços GCP, quando o ambiente de nuvem for usado |
 | GitHub | Repositório, branches e pull requests |
 | Playwright | Navegação e teste de interface |
 | Context7 | Documentação atual de bibliotecas |
 
-Cloud Tasks, Cloud Scheduler e Secret Manager podem ser operados por CLI, API ou SDK quando não houver ferramenta MCP adequada. A ferramenta precisa ser conferida na versão instalada. Escrita em produção continua sujeita a aprovação.
+A ausência de um MCP não bloqueia o uso do serviço pela CLI oficial. Escrita em produção continua sujeita a aprovação.
 
 CLI complementares: `firebase`, `gcloud`, Docker, npm, Git e os SDKs oficiais.

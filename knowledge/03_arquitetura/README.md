@@ -12,7 +12,7 @@ Arquivos esperados:
 - `seguranca.md`
 - `performance-e-escalabilidade.md`
 
-Stack oficial do Comprice: Firebase, SQL Connect e Cloud SQL PostgreSQL. Firestore não é o banco principal.
+Stack oficial do Comprice: Firebase, SQL Connect e PostgreSQL. Na validação do MVP, o banco é o emulador local. Cloud SQL entra com a nuvem. Firestore não é o banco principal. A coleta local segue a ADR-005.
 
 - [visao-geral.md](visao-geral.md)
 - [banco-de-dados.md](banco-de-dados.md)

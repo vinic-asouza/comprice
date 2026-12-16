@@ -40,4 +40,4 @@ Funcionalidades do MVP: cadastro e autenticação, famílias, compartilhamento d
 
 ## Diretriz
 
-Aplicação orientada por dados confiáveis, infraestrutura gerenciada, coletores independentes, desenvolvimento assistido por agentes e segurança desde a fundação. A infraestrutura entra aos poucos, sem antecipar serviço que o módulo atual não usa.
+Aplicação orientada por dados confiáveis, coletores independentes, desenvolvimento assistido por agentes e segurança desde a fundação. A validação do MVP usa coleta local, evidência local e o emulador. Infraestrutura gerenciada de nuvem entra na produção, sem antecipar serviço que o módulo atual não usa.

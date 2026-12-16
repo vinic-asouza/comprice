@@ -1,18 +1,20 @@
 # Google Cloud
 
+A validação do MVP não depende destes serviços. Eles entram com faturamento e com o pedido de ambiente de nuvem ou de produção.
+
 | Produto | Uso | Quando |
 | --- | --- | --- |
-| Cloud SQL PostgreSQL | Banco central | Fundação |
-| Cloud Run | APIs complementares e workers | Com os coletores e as APIs que não cabem no frontend |
-| Cloud Tasks | Fila da pesquisa, uma tarefa por supermercado ou filial | Com a primeira pesquisa |
-| Cloud Storage | Evidências, encartes, PDFs e imagens | Com a primeira evidência |
-| Secret Manager | Segredos de produção | Antes de qualquer credencial real |
+| Cloud SQL PostgreSQL | Banco central de nuvem | Ambiente de nuvem ou produção |
+| Cloud Run | APIs complementares e workers | Produção da coleta |
+| Cloud Tasks | Fila da pesquisa | Produção da pesquisa |
+| Cloud Storage | Evidências, encartes, PDFs e imagens | Produção da evidência |
+| Secret Manager | Segredos de produção | Antes de qualquer credencial real na nuvem |
 | Cloud Logging | Logs de aplicação e de worker | Com o primeiro serviço implantado |
 | Cloud Monitoring | Métricas, latência e recurso | Com o primeiro serviço implantado |
 | Cloud Scheduler | Execução programada | Só se um módulo futuro precisar |
 | Pub/Sub | Eventos | Só se um módulo futuro precisar |
-| IAM | Contas de serviço de menor privilégio | Junto de cada serviço |
+| IAM | Contas de serviço de menor privilégio | Junto de cada serviço de nuvem |
 
-Região candidata: `southamerica-east1`, sujeita a compatibilidade com o SQL Connect.
+Região: `southamerica-east1`, já disponível para o SQL Connect.
 
-CLI `gcloud` e o Google Cloud MCP cobrem consulta de Cloud Run, Cloud SQL, buckets, logs, métricas e IAM no que a ferramenta expuser. Cloud Tasks e Secret Manager podem ficar na CLI ou na API.
+O projeto `comprice-dev` existe e está sem faturamento. Não é o caminho diário. CLI `gcloud` cobre consulta quando a nuvem for usada.
