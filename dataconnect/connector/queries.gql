@@ -31,6 +31,53 @@ query MyFamilyHome @auth(level: USER) {
   }
 }
 
+query ListBrands @auth(level: USER) {
+  brands(limit: 50, orderBy: { name: ASC }) {
+    id
+    name
+  }
+}
+
+query ListCategories @auth(level: USER) {
+  categories(limit: 50, orderBy: { name: ASC }) {
+    id
+    name
+  }
+}
+
+query ProductChoices @auth(level: USER) {
+  products(where: { status: { eq: ACTIVE } }, limit: 50, orderBy: { createdAt: DESC }) {
+    id
+    name
+  }
+}
+
+query ProductDetail($productId: UUID!) @auth(level: USER) {
+  product(id: $productId) {
+    id
+    name
+    barcode
+    description
+    brand { name }
+    category { name }
+    productUnit_on_product {
+      dimension
+      packageQuantity
+      packageLabel
+      packagePrice
+      unitPrice
+    }
+    productEquivalences_on_product(limit: 20) {
+      kind
+      proportion
+      relatedProduct {
+        id
+        name
+      }
+    }
+  }
+}
+
 query SearchProducts($term: String!, $limit: Int!) @auth(expr: "auth.uid != '' && vars.limit > 0 && vars.limit <= 50") {
   products(where: { name: { contains: $term }, status: { eq: ACTIVE } }, limit: $limit) {
     id
