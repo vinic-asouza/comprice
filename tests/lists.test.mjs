@@ -17,5 +17,5 @@ test("o schema da lista fica na família e não guarda preço de loja", () => {
   assert.match(schema, /name: "shopping_list_item_alternatives"/);
   assert.match(schema, /targetCost: Float! @col\(dataType: "numeric\(14,4\)"\)/);
   assert.match(queries, /familyMembers_on_family: \{ exist:/);
-  assert.equal(schema.includes("supermarket"), false);
+  assert.equal(schema.includes("price_searches"), false);
 });

@@ -21,6 +21,23 @@ enum MeasureDimension {
   COUNT
 }
 
+enum IntegrationStatus {
+  PENDING_VALIDATION
+  DISCOVERING
+  COLLECTOR_REQUIRED
+  TESTING
+  ACTIVE
+  INACTIVE
+  ERROR
+}
+
+enum SourceKind {
+  API
+  PAGE
+  FLYER
+  PDF
+}
+
 type User @table(name: "users", key: "id") {
   id: UUID! @default(expr: "uuidV4()")
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
@@ -118,5 +135,49 @@ type ShoppingListItemAlternative
   @table(name: "shopping_list_item_alternatives", key: ["item", "product"]) {
   item: ShoppingListItem!
   product: Product!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Supermarket @table(name: "supermarkets", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String! @col(dataType: "varchar(160)") @index
+  officialUrl: String @col(dataType: "varchar(500)")
+  productUrl: String @col(dataType: "varchar(500)")
+  city: String @col(dataType: "varchar(120)")
+  state: String @col(dataType: "varchar(2)")
+  country: String @col(dataType: "varchar(2)")
+  notes: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type SupermarketStore @table(name: "supermarket_stores", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  supermarket: Supermarket!
+  name: String! @col(dataType: "varchar(160)")
+  address: String @col(dataType: "varchar(240)")
+  postalCode: String @col(dataType: "varchar(16)")
+  city: String @col(dataType: "varchar(120)")
+  state: String @col(dataType: "varchar(2)")
+  country: String @col(dataType: "varchar(2)")
+  notes: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type SupermarketStoreSource @table(name: "supermarket_store_sources", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  store: SupermarketStore!
+  url: String! @col(dataType: "varchar(500)")
+  kind: SourceKind!
+  status: IntegrationStatus! @default(value: PENDING_VALIDATION)
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type SupermarketLocationConfig @table(name: "supermarket_location_configs", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  store: SupermarketStore! @unique
+  city: String @col(dataType: "varchar(120)")
+  state: String @col(dataType: "varchar(2)")
+  country: String @col(dataType: "varchar(2)")
+  notes: String
   createdAt: Timestamp! @default(expr: "request.time")
 }

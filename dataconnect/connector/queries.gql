@@ -144,6 +144,39 @@ query ShoppingListDetail($listId: UUID!) @auth(level: USER) {
   }
 }
 
+query SupermarketDetail($supermarketId: UUID!) @auth(level: USER) {
+  supermarkets(where: { id: { eq: $supermarketId } }, limit: 1) {
+    id
+    name
+    officialUrl
+    productUrl
+    city
+    state
+    country
+    supermarketStores_on_supermarket(limit: 50) {
+      id
+      name
+      address
+      postalCode
+      city
+      state
+      supermarketStoreSources_on_store(limit: 20) {
+        id
+        url
+        kind
+        status
+      }
+      supermarketLocationConfig_on_store {
+        id
+        city
+        state
+        country
+        notes
+      }
+    }
+  }
+}
+
 query MyFamilies @auth(level: USER) {
   familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
     role
