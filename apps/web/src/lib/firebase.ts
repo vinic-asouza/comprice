@@ -56,9 +56,10 @@ export async function runQuery<Data>(name: string, variables?: object) {
   return result.data;
 }
 
-export async function runMutation(name: string, variables?: object) {
+export async function runMutation<Data>(name: string, variables?: object) {
   await withSession();
-  await executeMutation(mutationRef(dataConnect, name, variables ?? {}));
+  const result = await executeMutation<Data, object>(mutationRef(dataConnect, name, variables ?? {}));
+  return result.data;
 }
 
 export function prepareLocalAppCheck() {
