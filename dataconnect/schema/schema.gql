@@ -3,6 +3,24 @@ enum FamilyMemberRole {
   MEMBER
 }
 
+enum ProductStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum EquivalenceKind {
+  IDENTICAL
+  EQUIVALENT
+  ALTERNATIVE
+  NOT_COMPARABLE
+}
+
+enum MeasureDimension {
+  WEIGHT
+  VOLUME
+  COUNT
+}
+
 type User @table(name: "users", key: "id") {
   id: UUID! @default(expr: "uuidV4()")
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
@@ -31,4 +49,48 @@ type FamilyLocationSettings @table(name: "family_location_settings", key: "id") 
   state: String @col(dataType: "varchar(2)")
   country: String @col(dataType: "varchar(2)")
   updatedAt: Timestamp! @default(expr: "request.time")
+}
+
+type Brand @table(name: "brands", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String! @col(dataType: "varchar(160)") @unique @index
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Category @table(name: "categories", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String! @col(dataType: "varchar(160)") @unique @index
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Product @table(name: "products", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  name: String! @col(dataType: "varchar(240)") @index
+  brand: Brand!
+  category: Category!
+  description: String
+  barcode: String @col(dataType: "varchar(32)") @unique
+  imagePath: String
+  status: ProductStatus! @default(value: ACTIVE)
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type ProductUnit @table(name: "product_units", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  product: Product! @unique
+  dimension: MeasureDimension!
+  packageQuantity: Float! @col(dataType: "numeric(14,4)")
+  packageLabel: String @col(dataType: "varchar(40)")
+  packagePrice: Float! @col(dataType: "numeric(14,4)")
+  unitPrice: Float! @col(dataType: "numeric(14,6)")
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type ProductEquivalence @table(name: "product_equivalences", key: "id") @unique(fields: ["product", "relatedProduct"]) {
+  id: UUID! @default(expr: "uuidV4()")
+  product: Product!
+  relatedProduct: Product!
+  kind: EquivalenceKind!
+  proportion: Float @col(dataType: "numeric(14,4)")
+  createdAt: Timestamp! @default(expr: "request.time")
 }

@@ -31,6 +31,36 @@ query MyFamilyHome @auth(level: USER) {
   }
 }
 
+query SearchProducts($term: String!, $limit: Int!) @auth(expr: "auth.uid != '' && vars.limit > 0 && vars.limit <= 50") {
+  products(where: { name: { contains: $term }, status: { eq: ACTIVE } }, limit: $limit) {
+    id
+    name
+    barcode
+    brand { name }
+    category { name }
+  }
+}
+
+query ProductPackaging($productId: UUID!) @auth(level: USER) {
+  productUnits(where: { productId: { eq: $productId } }, limit: 1) {
+    dimension
+    packageQuantity
+    packageLabel
+    packagePrice
+    unitPrice
+  }
+}
+
+query ProductRelation($productId: UUID!, $relatedProductId: UUID!) @auth(level: USER) {
+  productEquivalences(
+    where: { productId: { eq: $productId }, relatedProductId: { eq: $relatedProductId } }
+    limit: 1
+  ) {
+    kind
+    proportion
+  }
+}
+
 query MyFamilies @auth(level: USER) {
   familyMembers(where: { user: { firebaseUid: { eq_expr: "auth.uid" } } }) {
     role
