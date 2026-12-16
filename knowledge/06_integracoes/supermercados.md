@@ -1,6 +1,6 @@
 # Supermercados
 
-Cada rede do MVP terá coleta própria. Nenhuma fonte foi investigada ainda. Cadastrar a URL não liga o coletor.
+Cada rede do MVP terá coleta própria. Nenhuma fonte foi investigada ainda. Cadastrar a URL não liga o coletor. A tela local grava a fonte em `PENDING_VALIDATION` e não marca `ACTIVE`.
 
 A ordem de investigação é API pública apropriada, dado público do site, navegação com Playwright e, como complemento, encarte ou PDF público.
 

@@ -10,7 +10,7 @@ SQL Connect não substitui validação de negócio no backend.
 | --- | --- |
 | Next.js | Operações SQL Connect expostas ao frontend, com App Check |
 | Cloud Run (API complementar e workers) | Integração de servidor, identidade de serviço, permissão restrita |
-| Administrador do sistema | Operações administrativas protegidas, fora do conjunto aberto ao membro da família |
+| Administrador do sistema | Operações de supermercado no SQL Connect, conferidas por `users.systemAdmin` |
 
 Cloud Run fica com o que não cabe numa requisição normal do frontend: API complementar, worker de coleta, processador de tarefa e serviço auxiliar.
 

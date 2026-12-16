@@ -1,6 +1,6 @@
 # Módulo — Administração
 
-**Status:** especificado, sem código  
+**Status:** o cadastro de rede, filial e fonte já tem tela local. Coletor, teste e `ACTIVE` ainda não.  
 **Responsabilidade:** operação das integrações pelo administrador do sistema.
 
 ## Faz
@@ -23,3 +23,5 @@ Supermercados, filiais, fontes, coletores, execuções, logs, evidências e test
 ## Depende de
 
 Supermercados, coletores, catálogo, Cloud Logging e Cloud Storage.
+
+O papel fica em `users.systemAdmin` e não vem do `ADMIN` da família. A promoção de uma conta fica fora da tela. No emulador local, a prova marca a conta de teste sem gravar credencial no Git.
