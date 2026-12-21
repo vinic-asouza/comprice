@@ -81,6 +81,11 @@ enum MatchKind {
   ALTERNATIVE
 }
 
+enum PriceFreshness {
+  CURRENT
+  HISTORICAL
+}
+
 type User @table(name: "users", key: "id") {
   id: UUID! @default(expr: "uuidV4()")
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
@@ -338,5 +343,31 @@ type PriceSearchResult @table(name: "price_search_results", key: "id") {
   clubPrice: Float @col(dataType: "numeric(14,4)")
   clubCondition: String
   collectedAt: Timestamp!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type PriceHistory @table(name: "price_history", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  family: Family!
+  product: Product!
+  supermarket: Supermarket!
+  store: SupermarketStore!
+  search: PriceSearch
+  execution: CollectorExecution
+  originUrl: String! @col(dataType: "varchar(500)")
+  evidenceRef: String! @col(dataType: "varchar(400)")
+  modality: CollectionModality!
+  classification: LocationClassification!
+  packagePrice: Float! @col(dataType: "numeric(14,4)")
+  unitPrice: Float! @col(dataType: "numeric(14,6)")
+  packageQuantity: Float! @col(dataType: "numeric(14,4)")
+  minQuantity: Int! @default(value: 1)
+  promotionKind: PromotionKind! @default(value: NONE)
+  promotionCondition: String
+  promotionValidUntil: Timestamp
+  clubPrice: Float @col(dataType: "numeric(14,4)")
+  clubCondition: String
+  freshness: PriceFreshness! @default(value: HISTORICAL)
+  collectedAt: Timestamp! @index
   createdAt: Timestamp! @default(expr: "request.time")
 }

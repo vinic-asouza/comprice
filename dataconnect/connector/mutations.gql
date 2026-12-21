@@ -722,3 +722,53 @@ mutation SavePriceSearchResult(
     }
   )
 }
+
+mutation RecordPriceHistory(
+  $familyId: UUID!
+  $productId: UUID!
+  $supermarketId: UUID!
+  $storeId: UUID!
+  $searchId: UUID
+  $executionId: UUID
+  $originUrl: String!
+  $evidenceRef: String!
+  $modality: CollectionModality!
+  $classification: LocationClassification!
+  $packagePrice: Float!
+  $unitPrice: Float!
+  $packageQuantity: Float!
+  $minQuantity: Int
+  $promotionKind: PromotionKind
+  $promotionCondition: String
+  $promotionValidUntil: Timestamp
+  $clubPrice: Float
+  $clubCondition: String
+  $freshness: PriceFreshness!
+  $collectedAt: Timestamp!
+) @auth(level: NO_ACCESS) {
+  priceHistory_insert(
+    data: {
+      family: { id: $familyId }
+      product: { id: $productId }
+      supermarket: { id: $supermarketId }
+      store: { id: $storeId }
+      search: { id: $searchId }
+      execution: { id: $executionId }
+      originUrl: $originUrl
+      evidenceRef: $evidenceRef
+      modality: $modality
+      classification: $classification
+      packagePrice: $packagePrice
+      unitPrice: $unitPrice
+      packageQuantity: $packageQuantity
+      minQuantity: $minQuantity
+      promotionKind: $promotionKind
+      promotionCondition: $promotionCondition
+      promotionValidUntil: $promotionValidUntil
+      clubPrice: $clubPrice
+      clubCondition: $clubCondition
+      freshness: $freshness
+      collectedAt: $collectedAt
+    }
+  )
+}

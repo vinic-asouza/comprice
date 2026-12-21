@@ -435,3 +435,43 @@ query SearchStoreChoices @auth(level: USER) {
     }
   }
 }
+
+query ListFamilyPriceHistory($familyId: UUID!, $since: Timestamp!) @auth(level: USER) {
+  familyMembers(
+    where: {
+      family: { id: { eq: $familyId } }
+      user: { firebaseUid: { eq_expr: "auth.uid" } }
+    }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Acesso negado à família.") {
+    role
+  }
+  priceHistories(
+    where: {
+      family: { id: { eq: $familyId } }
+      collectedAt: { ge: $since }
+    }
+    limit: 200
+    orderBy: { collectedAt: DESC }
+  ) {
+    id
+    originUrl
+    evidenceRef
+    modality
+    classification
+    packagePrice
+    unitPrice
+    packageQuantity
+    minQuantity
+    promotionKind
+    promotionCondition
+    promotionValidUntil
+    clubPrice
+    clubCondition
+    freshness
+    collectedAt
+    product { id name brand { id name } }
+    supermarket { id name }
+    store { id name city state }
+  }
+}
