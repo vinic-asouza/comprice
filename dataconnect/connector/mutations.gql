@@ -547,3 +547,178 @@ mutation SaveCollectorEvidence(
     }
   )
 }
+
+mutation CreatePriceSearch(
+  $familyId: UUID!
+  $listId: UUID!
+  $userId: UUID!
+  $respectPreferredBrand: Boolean
+  $allowAlternatives: Boolean
+) @auth(level: USER) @transaction {
+  query @redact {
+    familyMembers(
+      where: {
+        family: { id: { eq: $familyId } }
+        user: { id: { eq: $userId }, firebaseUid: { eq_expr: "auth.uid" } }
+      }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Acesso negado à família.") {
+      role
+    }
+    shoppingLists(
+      where: { id: { eq: $listId }, family: { id: { eq: $familyId } } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Lista não pertence à família.") {
+      id
+    }
+  }
+  priceSearch_insert(
+    data: {
+      family: { id: $familyId }
+      list: { id: $listId }
+      requestedBy: { id: $userId }
+      status: PENDING
+      respectPreferredBrand: $respectPreferredBrand
+      allowAlternatives: $allowAlternatives
+    }
+  )
+}
+
+mutation AddPriceSearchStore(
+  $familyId: UUID!
+  $searchId: UUID!
+  $supermarketId: UUID!
+  $storeId: UUID!
+  $collectorKey: String!
+) @auth(expr: "auth.uid != '' && vars.collectorKey != ''") @transaction {
+  query @redact {
+    familyMembers(
+      where: {
+        family: { id: { eq: $familyId } }
+        user: { firebaseUid: { eq_expr: "auth.uid" } }
+      }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Acesso negado à família.") {
+      role
+    }
+    priceSearches(
+      where: { id: { eq: $searchId }, family: { id: { eq: $familyId } } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Pesquisa não pertence à família.") {
+      id
+    }
+    supermarketStores(
+      where: { id: { eq: $storeId }, supermarket: { id: { eq: $supermarketId } } }
+      limit: 1
+    ) @check(expr: "this.size() > 0", message: "Filial não pertence à rede.") {
+      id
+    }
+  }
+  priceSearchStore_insert(
+    data: {
+      search: { id: $searchId }
+      supermarket: { id: $supermarketId }
+      store: { id: $storeId }
+      collectorKey: $collectorKey
+      status: PENDING
+    }
+  )
+}
+
+mutation UpdatePriceSearchStatus(
+  $searchId: UUID!
+  $status: PriceSearchStatus!
+) @auth(level: NO_ACCESS) {
+  priceSearch_update(
+    id: $searchId
+    data: { status: $status, finishedAt_expr: "request.time" }
+  )
+}
+
+mutation UpdatePriceSearchStoreExecution(
+  $searchId: UUID!
+  $storeId: UUID!
+  $executionId: UUID!
+  $status: CollectorExecutionStatus!
+) @auth(level: NO_ACCESS) {
+  priceSearchStore_update(
+    key: { searchId: $searchId, storeId: $storeId }
+    data: { executionId: $executionId, status: $status }
+  )
+}
+
+mutation SaveLocationValidation(
+  $searchId: UUID!
+  $storeId: UUID!
+  $executionId: UUID
+  $modality: CollectionModality!
+  $classification: LocationClassification!
+  $storeConfirmed: Boolean!
+  $evidenceSummary: String
+  $evidenceRef: String
+) @auth(level: NO_ACCESS) {
+  locationValidation_insert(
+    data: {
+      search: { id: $searchId }
+      store: { id: $storeId }
+      execution: { id: $executionId }
+      modality: $modality
+      classification: $classification
+      storeConfirmed: $storeConfirmed
+      evidenceSummary: $evidenceSummary
+      evidenceRef: $evidenceRef
+    }
+  )
+}
+
+mutation SavePriceSearchResult(
+  $searchId: UUID!
+  $listItemId: UUID
+  $productId: UUID!
+  $supermarketId: UUID!
+  $storeId: UUID!
+  $executionId: UUID
+  $locationValidationId: UUID!
+  $matchKind: MatchKind!
+  $originUrl: String!
+  $evidenceRef: String!
+  $modality: CollectionModality!
+  $classification: LocationClassification!
+  $packagePrice: Float!
+  $unitPrice: Float!
+  $packageQuantity: Float!
+  $minQuantity: Int
+  $promotionKind: PromotionKind
+  $promotionCondition: String
+  $promotionValidUntil: Timestamp
+  $clubPrice: Float
+  $clubCondition: String
+  $collectedAt: Timestamp!
+) @auth(level: NO_ACCESS) {
+  priceSearchResult_insert(
+    data: {
+      search: { id: $searchId }
+      listItem: { id: $listItemId }
+      product: { id: $productId }
+      supermarket: { id: $supermarketId }
+      store: { id: $storeId }
+      execution: { id: $executionId }
+      locationValidation: { id: $locationValidationId }
+      matchKind: $matchKind
+      originUrl: $originUrl
+      evidenceRef: $evidenceRef
+      modality: $modality
+      classification: $classification
+      packagePrice: $packagePrice
+      unitPrice: $unitPrice
+      packageQuantity: $packageQuantity
+      minQuantity: $minQuantity
+      promotionKind: $promotionKind
+      promotionCondition: $promotionCondition
+      promotionValidUntil: $promotionValidUntil
+      clubPrice: $clubPrice
+      clubCondition: $clubCondition
+      collectedAt: $collectedAt
+    }
+  )
+}
