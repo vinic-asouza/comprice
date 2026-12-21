@@ -12,6 +12,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { CatalogScreen } from "./catalog-screen";
 import { ComparatorScreen } from "./comparator-screen";
 import { FamilyScreen } from "./family-screen";
+import { HistoryScreen } from "./history-screen";
 import { ListsScreen } from "./lists-screen";
 import { SupermarketsScreen } from "./supermarkets-screen";
 import { auth, linkCurrentUser, prepareLocalAppCheck } from "@/lib/firebase";
@@ -119,6 +120,7 @@ export function AccessScreen() {
         <CatalogScreen />
         <ListsScreen />
         <ComparatorScreen />
+        <HistoryScreen />
         <SupermarketsScreen />
         <button
           className="w-fit rounded-md bg-neutral-900 px-4 py-2 text-white"
