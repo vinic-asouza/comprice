@@ -419,3 +419,19 @@ query PriceSearchDispatchContext($searchId: UUID!) @auth(level: NO_ACCESS) {
     }
   }
 }
+
+query SearchStoreChoices @auth(level: USER) {
+  supermarkets(limit: 50, orderBy: { name: ASC }) {
+    id
+    name
+    city
+    state
+    supermarketStores_on_supermarket(limit: 50) {
+      id
+      name
+      address
+      city
+      state
+    }
+  }
+}
