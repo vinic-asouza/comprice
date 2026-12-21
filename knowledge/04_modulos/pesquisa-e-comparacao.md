@@ -1,6 +1,6 @@
 # Módulo — Pesquisa e comparação
 
-**Status:** especificado, sem código  
+**Status:** backend implementado, sem telas  
 **Responsabilidade:** pedido manual de pesquisa, acompanhamento e comparação dos resultados válidos.
 
 ## Faz
