@@ -1,6 +1,6 @@
 # Módulo — Pesquisa e comparação
 
-**Status:** backend implementado, sem telas  
+**Status:** implementado no backend e no frontend (caminho local)  
 **Responsabilidade:** pedido manual de pesquisa, acompanhamento e comparação dos resultados válidos.
 
 ## Faz
