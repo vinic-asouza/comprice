@@ -18,6 +18,7 @@
 - O frontend não recebe credencial de serviço.
 - Evidência de coleta não carrega credencial, dado pessoal nem segredo.
 - Operação administrativa fica protegida.
+- No caminho local, logs estruturados por `searchId` e `executionId` ficam em `var/logs/collectors.ndjson` (fora do Git) com redação automática de chaves sensíveis, e a inspeção de execuções, logs e evidências na interface exige `users.systemAdmin`.
 
 ## Agentes
 
