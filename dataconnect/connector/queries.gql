@@ -322,3 +322,100 @@ query CollectorExecutionDetail($executionId: UUID!) @auth(level: USER) {
     }
   }
 }
+
+query ListFamilyPriceSearches($familyId: UUID!) @auth(level: USER) {
+  familyMembers(
+    where: {
+      family: { id: { eq: $familyId } }
+      user: { firebaseUid: { eq_expr: "auth.uid" } }
+    }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Acesso negado à família.") {
+    role
+  }
+  priceSearches(
+    where: { family: { id: { eq: $familyId } } }
+    limit: 50
+    orderBy: { createdAt: DESC }
+  ) {
+    id
+    status
+    respectPreferredBrand
+    allowAlternatives
+    startedAt
+    finishedAt
+    createdAt
+    list { id name }
+    requestedBy { id displayName email }
+  }
+}
+
+query GetPriceSearchDetail($searchId: UUID!, $familyId: UUID!) @auth(level: USER) {
+  familyMembers(
+    where: {
+      family: { id: { eq: $familyId } }
+      user: { firebaseUid: { eq_expr: "auth.uid" } }
+    }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Acesso negado à família.") {
+    role
+  }
+  priceSearches(
+    where: { id: { eq: $searchId }, family: { id: { eq: $familyId } } }
+    limit: 1
+  ) {
+    id
+    status
+    respectPreferredBrand
+    allowAlternatives
+    startedAt
+    finishedAt
+    createdAt
+    list { id name }
+    priceSearchStores_on_search {
+      collectorKey
+      status
+      executionId
+      supermarket { id name }
+      store { id name address city state }
+    }
+    priceSearchResults_on_search {
+      id
+      matchKind
+      originUrl
+      evidenceRef
+      modality
+      classification
+      packagePrice
+      unitPrice
+      packageQuantity
+      minQuantity
+      promotionKind
+      promotionCondition
+      promotionValidUntil
+      clubPrice
+      clubCondition
+      collectedAt
+      product { id name brand { id name } }
+      supermarket { id name }
+      store { id name city state }
+      locationValidation { id storeConfirmed modality classification evidenceRef }
+    }
+  }
+}
+
+query PriceSearchDispatchContext($searchId: UUID!) @auth(level: NO_ACCESS) {
+  priceSearches(where: { id: { eq: $searchId } }, limit: 1) {
+    id
+    status
+    respectPreferredBrand
+    allowAlternatives
+    priceSearchStores_on_search {
+      collectorKey
+      status
+      executionId
+      supermarket { id name }
+      store { id name address city state }
+    }
+  }
+}

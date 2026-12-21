@@ -59,6 +59,28 @@ enum CollectionModality {
   UNKNOWN
 }
 
+enum PriceSearchStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+enum PromotionKind {
+  NONE
+  DISCOUNT
+  WHOLESALE
+  CLUB
+  BUNDLE
+}
+
+enum MatchKind {
+  EXACT
+  EQUIVALENT
+  ALTERNATIVE
+}
+
 type User @table(name: "users", key: "id") {
   id: UUID! @default(expr: "uuidV4()")
   firebaseUid: String! @col(dataType: "varchar(128)") @unique
@@ -253,5 +275,68 @@ type CollectorEvidence @table(name: "collector_evidences", key: "id") {
   originUrl: String @col(dataType: "varchar(500)")
   method: String @col(dataType: "varchar(40)")
   collectedAt: Timestamp! @default(expr: "request.time")
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type PriceSearch @table(name: "price_searches", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  family: Family!
+  list: ShoppingList!
+  requestedBy: User!
+  status: PriceSearchStatus! @default(value: PENDING) @index
+  respectPreferredBrand: Boolean! @default(value: true)
+  allowAlternatives: Boolean! @default(value: true)
+  startedAt: Timestamp
+  finishedAt: Timestamp
+  createdAt: Timestamp! @default(expr: "request.time") @index
+}
+
+type PriceSearchStore @table(name: "price_search_stores", key: ["search", "store"]) {
+  search: PriceSearch!
+  store: SupermarketStore!
+  supermarket: Supermarket!
+  collectorKey: String! @col(dataType: "varchar(80)")
+  status: CollectorExecutionStatus! @default(value: PENDING)
+  executionId: UUID
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type LocationValidation @table(name: "location_validations", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  search: PriceSearch!
+  store: SupermarketStore!
+  execution: CollectorExecution
+  modality: CollectionModality!
+  classification: LocationClassification!
+  storeConfirmed: Boolean! @default(value: false)
+  evidenceSummary: String
+  evidenceRef: String @col(dataType: "varchar(400)")
+  validatedAt: Timestamp! @default(expr: "request.time")
+}
+
+type PriceSearchResult @table(name: "price_search_results", key: "id") {
+  id: UUID! @default(expr: "uuidV4()")
+  search: PriceSearch!
+  listItem: ShoppingListItem
+  product: Product!
+  supermarket: Supermarket!
+  store: SupermarketStore!
+  execution: CollectorExecution
+  locationValidation: LocationValidation!
+  matchKind: MatchKind! @default(value: EXACT)
+  originUrl: String! @col(dataType: "varchar(500)")
+  evidenceRef: String! @col(dataType: "varchar(400)")
+  modality: CollectionModality!
+  classification: LocationClassification!
+  packagePrice: Float! @col(dataType: "numeric(14,4)")
+  unitPrice: Float! @col(dataType: "numeric(14,6)")
+  packageQuantity: Float! @col(dataType: "numeric(14,4)")
+  minQuantity: Int! @default(value: 1)
+  promotionKind: PromotionKind! @default(value: NONE)
+  promotionCondition: String
+  promotionValidUntil: Timestamp
+  clubPrice: Float @col(dataType: "numeric(14,4)")
+  clubCondition: String
+  collectedAt: Timestamp!
   createdAt: Timestamp! @default(expr: "request.time")
 }
