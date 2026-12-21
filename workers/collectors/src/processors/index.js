@@ -1,6 +1,7 @@
 import { getCollector } from "../core/collector-factory.js";
 import { serverGraphql } from "../core/dataconnect.js";
 import { writeEvidence } from "../core/evidence-store.js";
+import { logStructuredEvent } from "../core/local-logger.js";
 import { classifyLocation, rankingBucket } from "../core/location-validator.js";
 import { normalizePrice } from "../core/price-normalizer.js";
 
@@ -100,6 +101,16 @@ export async function processExecution(executionId) {
     { executionId, attemptCount },
   );
   await log(executionId, "info", `tentativa ${attemptCount} de ${maxAttempts}`);
+  logStructuredEvent("collector.attempt", {
+    level: "info",
+    searchId: current.searchId,
+    executionId,
+    collectorKey: current.collectorKey,
+    storeId: current.store?.id ?? null,
+    attemptCount,
+    maxAttempts,
+    status: "RUNNING",
+  });
 
   try {
     if (config.enabled === false) {
@@ -189,11 +200,33 @@ export async function processExecution(executionId) {
       },
     );
     await log(executionId, "info", `coleta concluída com ${classification}`);
+    logStructuredEvent("collector.succeeded", {
+      level: "info",
+      searchId: current.searchId,
+      executionId,
+      collectorKey: current.collectorKey,
+      storeId: current.store?.id ?? null,
+      status: "SUCCEEDED",
+      classification,
+      evidenceRef: fileRef,
+    });
     return { id: executionId, status: "SUCCEEDED", classification, fileRef };
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     const timedOut = reason.includes("timeout");
     await log(executionId, "error", reason);
+    const nextStatus = attemptCount < maxAttempts ? "RETRY" : timedOut ? "TIMED_OUT" : "FAILED";
+    logStructuredEvent("collector.failed", {
+      level: "error",
+      searchId: current.searchId,
+      executionId,
+      collectorKey: current.collectorKey,
+      storeId: current.store?.id ?? null,
+      attemptCount,
+      maxAttempts,
+      status: nextStatus,
+      failureReason: reason,
+    });
     if (attemptCount < maxAttempts) {
       await serverGraphql(
         `mutation RetryCollectorExecution($executionId: UUID!, $failureReason: String!) @auth(level: NO_ACCESS) {

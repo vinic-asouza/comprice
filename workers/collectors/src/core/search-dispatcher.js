@@ -1,4 +1,5 @@
 import { serverGraphql } from "./dataconnect.js";
+import { logStructuredEvent } from "./local-logger.js";
 
 const LOAD_SEARCH = `
   query PriceSearchDispatchContext($searchId: UUID!) @auth(level: NO_ACCESS) {
@@ -74,6 +75,14 @@ export async function dispatchPriceSearch(searchId) {
       { searchId, storeId: entry.store.id, executionId, status: "PENDING" },
     );
     dispatched.push({ storeId: entry.store.id, executionId, skipped: false });
+    logStructuredEvent("search.dispatched_store", {
+      level: "info",
+      searchId,
+      executionId,
+      collectorKey: entry.collectorKey,
+      storeId: entry.store.id,
+      status: "PENDING",
+    });
   }
 
   await serverGraphql(

@@ -281,6 +281,32 @@ query ListCollectorExecutions @auth(level: USER) {
   }
 }
 
+query ListCollectorExecutionsBySearch($searchId: UUID!) @auth(level: USER) {
+  users(
+    where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
+    limit: 1
+  ) @check(expr: "this.size() > 0", message: "Só o administrador do sistema consulta as execuções.") {
+    id
+  }
+  collectorExecutions(
+    where: { searchId: { eq: $searchId } }
+    limit: 50
+    orderBy: { createdAt: DESC }
+  ) {
+    id
+    searchId
+    collectorKey
+    status
+    attemptCount
+    classification
+    modality
+    failureReason
+    createdAt
+    store { id name }
+    supermarket { id name }
+  }
+}
+
 query CollectorExecutionDetail($executionId: UUID!) @auth(level: USER) {
   users(
     where: { firebaseUid: { eq_expr: "auth.uid" }, systemAdmin: { eq: true } }
