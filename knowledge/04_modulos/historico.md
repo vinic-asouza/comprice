@@ -1,6 +1,6 @@
 # Módulo — Histórico
 
-**Status:** especificado, sem código  
+**Status:** backend implementado, sem telas  
 **Responsabilidade:** guardar preços passados com origem, condições e data, sem apresentá-los como atuais.
 
 ## Faz
