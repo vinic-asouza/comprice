@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { FormEvent, useEffect, useState } from "react";
+import { AdminObservabilityScreen } from "./admin-observability-screen";
 import { CatalogScreen } from "./catalog-screen";
 import { ComparatorScreen } from "./comparator-screen";
 import { FamilyScreen } from "./family-screen";
@@ -122,6 +123,7 @@ export function AccessScreen() {
         <ComparatorScreen />
         <HistoryScreen />
         <SupermarketsScreen />
+        <AdminObservabilityScreen />
         <button
           className="w-fit rounded-md bg-neutral-900 px-4 py-2 text-white"
           type="button"
